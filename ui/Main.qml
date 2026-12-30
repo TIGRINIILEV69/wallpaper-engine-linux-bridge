@@ -53,12 +53,16 @@ ApplicationWindow {
     readonly property var project: results.find(p => p.folder === selectedFolder) || results[0] || null
     readonly property bool scene: project?.type === "scene"
     readonly property bool video: project?.type === "video"
-    readonly property bool supported: (scene || video) && !project?.problem
+    readonly property bool web: project?.type === "web"
+    readonly property bool playerInstalled: web ? bridge.webEnabled : bridge.desktopEnabled
+    readonly property bool supported: (scene || video || web) && !project?.problem
     readonly property string displayName: bridge.screens.includes(selectedScreen)
                                           ? selectedScreen : (bridge.screens[0] || "")
     readonly property string reason: {
         if (!project) return ""
         if (project.problem) return project.problem
+        if (web && !bridge.webAvailable)
+            return "Install Qt WebEngine for web wallpapers (qt6-webengine on Arch), then restart Bridge."
         if (scene && !bridge.scenePreview)
             return "Scene support is missing. Open About for setup instructions. Videos work without it."
         return bridge.desktopIssue
@@ -309,6 +313,8 @@ ApplicationWindow {
                                     id: art
                                     anchors.fill: parent
                                     source: tile.modelData.preview
+                                    // Some GIF covers start with a blank frame.
+                                    currentFrame: frameCount > 1 ? 1 : 0
                                     sourceSize.width: 512
                                     asynchronous: true
                                     fillMode: Image.PreserveAspectCrop
@@ -416,7 +422,7 @@ ApplicationWindow {
                             source: win.project?.preview || ""
                             asynchronous: true
                             cache: false
-                            playing: win.active
+                            paused: !win.active
                             fillMode: Image.PreserveAspectFit
                         }
                         Caption {
@@ -430,7 +436,7 @@ ApplicationWindow {
                             anchors.margins: 10
                             text: "Live preview"
                             icon.name: "media-playback-start"
-                            visible: win.supported && (win.video || win.bridge.scenePreview)
+                            visible: win.supported && (!win.scene || win.bridge.scenePreview) && (!win.web || win.bridge.webAvailable)
                             onClicked: win.bridge.preview(win.project.folder)
                         }
                     }
@@ -465,7 +471,7 @@ ApplicationWindow {
                     }
                     RowLayout {
                         Layout.fillWidth: true
-                        visible: win.supported
+                        visible: win.supported && !win.web
                         Label { text: "Placement"; Layout.fillWidth: true }
                         Choice {
                             id: placement
@@ -501,14 +507,16 @@ ApplicationWindow {
                 spacing: 5
                 Caption {
                     Layout.fillWidth: true
-                    text: win.reason
+                    text: win.reason || (win.web ? "Runs local HTML and JavaScript. Only open trusted projects. External files and online resources are blocked." : "")
                     visible: text.length > 0
                     wrapMode: Text.Wrap
                     color: "#ebc48f"
                 }
                 Caption {
                     Layout.fillWidth: true
-                    text: win.bridge.playbackStatus
+                    objectName: "playbackNotice"
+                    text: win.project?.folder === win.bridge.playbackFolder && win.displayName === win.bridge.playbackDisplay
+                          ? win.bridge.playbackStatus : ""
                     visible: text.length > 0
                     wrapMode: Text.Wrap
                     maximumLineCount: 4
@@ -520,10 +528,10 @@ ApplicationWindow {
                     Layout.preferredHeight: 42
                     visible: win.supported
                     primary: true
-                    text: win.bridge.applying ? "Starting…" : win.bridge.desktopEnabled ? "Apply wallpaper" : "Enable & apply"
+                    text: win.bridge.applying ? "Starting…" : win.playerInstalled ? "Apply wallpaper" : "Enable & apply"
                     objectName: "apply"
                     enabled: !win.reason && !!win.displayName && !win.bridge.applying
-                    onClicked: win.bridge.desktopEnabled ? win.applySelection() : setup.open()
+                    onClicked: win.playerInstalled ? win.applySelection() : setup.open()
                 }
                 ActionButton {
                     Layout.fillWidth: true
@@ -552,7 +560,8 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                text: "Bridge will install its wallpaper component for your account and apply “"
+                text: "Bridge will install its " + (win.web ? "web wallpaper" : "wallpaper")
+                      + " component for your account and apply “"
                       + (win.project?.title || "") + "” on " + win.displayName
                       + ". Your other displays will stay unchanged."
             }
@@ -564,7 +573,7 @@ ApplicationWindow {
             Caption {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                visible: win.bridge.scenePreview
+                visible: win.scene
                 text: "The scene renderer runs inside Plasma. Only use scenes you trust."
                 color: "#ebc48f"
             }
@@ -574,7 +583,7 @@ ApplicationWindow {
                 ActionButton { text: "Enable & apply"; primary: true; onClicked: setup.accept() }
             }
         }
-        onAccepted: if (win.bridge.enableDesktop()) win.applySelection()
+        onAccepted: if (win.bridge.enableDesktop(win.web)) win.applySelection()
     }
     Dialog {
         id: about

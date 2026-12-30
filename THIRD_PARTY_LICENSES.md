@@ -1,4 +1,4 @@
-# Wallpaper Bridge 0.2.0
+# Wallpaper Bridge 0.3.1
 
 The original Wallpaper Bridge application, Plasma wallpaper, adapter source,
 tests and build scripts are free software. You can redistribute and modify
@@ -11,9 +11,13 @@ This grant applies to the Bridge files only.
 ## System components
 
 Bridge uses Qt 6 shared libraries and QML modules from the host, including
-Qt Quick and Qt Multimedia. Copyright belongs to The Qt Company Ltd. and
+Qt Quick, Qt Multimedia and optional Qt WebEngine. Copyright belongs to The Qt Company Ltd. and
 other contributors. Licensing varies by module. See the system packages and
 https://doc.qt.io/qt-6/licensing.html
+
+Qt WebEngine uses Chromium. The system Qt WebEngine package provides
+its own third-party notices and licensing information.
+https://doc.qt.io/qt-6/qtwebengine-licensing.html
 
 The desktop wallpaper uses the KDE Plasma 6 scripting, wallpaper, window
 system and task manager interfaces supplied by the user's installation.

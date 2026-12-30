@@ -1,5 +1,17 @@
 # Changes
 
+## 0.3.1 · 2026-12-30
+
+- Replaced the WE placeholder with the WB monogram in the application, desktop launcher and package.
+- Web wallpapers can follow the mouse over the desktop on Plasma. Hover updates are local to the display and leave clicks and drags to the desktop.
+- The interactive web player uses a separate KDE component ID so a running desktop can switch from 0.3.0 without losing the previous restore point.
+
+## 0.3.0 · 2026-12-30
+
+- Added preview and Plasma playback for trusted single-file HTML wallpapers using optional Qt WebEngine. The web component shares the original per-display restore point with the scene and video player.
+- Restricted web page resources and navigation. Web playback uses a local snapshot and leaves Steam content unchanged.
+- Fixed stale playback messages after changing selection and black first frames in animated GIF covers.
+
 ## 0.2.0 · 2026-12-30
 
 - Added per-user Plasma desktop playback and first-frame confirmation. Video playback uses Qt Multimedia. The optional native scene adapter uses the unmodified CaptSilver scene engine.

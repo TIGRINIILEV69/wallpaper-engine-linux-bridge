@@ -22,7 +22,7 @@ ApplicationWindow {
         id: player
         anchors.fill: parent
         Component.onCompleted: setSource(win.project.type === "video" ? "VideoPlayer.qml"
-                                        : "Scene.qml",
+                                        : win.project.type === "web" ? "WebPlayer.qml" : "Scene.qml",
                                         { project: win.project })
     }
     Label {
@@ -34,7 +34,8 @@ ApplicationWindow {
         color: "white"
         font.pixelSize: 16
         visible: text.length > 0
-        text: player.status === Loader.Error ? "Cannot load the preview renderer. Check scene support in About."
+        text: player.status === Loader.Error ? (win.project.type === "web" ? "Install Qt WebEngine for web playback."
+                                              : "Cannot load the preview renderer. Check support in About.")
             : !win.backend ? "Opening…" : win.backend.failure || (win.backend.ready ? "" : "Loading wallpaper…")
     }
     HoverHandler { id: hover }

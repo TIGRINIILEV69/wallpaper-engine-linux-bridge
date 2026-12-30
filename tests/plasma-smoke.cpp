@@ -13,6 +13,11 @@
 #include <QQuickWindow>
 #include <QScreen>
 #include <QTest>
+#ifdef BRIDGE_POINTER_TEST
+#include <KWayland/Client/connection_thread.h>
+#include <KWayland/Client/fakeinput.h>
+#include <KWayland/Client/registry.h>
+#endif
 
 class PlasmaTest : public QObject {
     Q_OBJECT
@@ -49,7 +54,8 @@ void PlasmaTest::playAndRestore() {
     const auto film = home + "/film";
     const auto library = qEnvironmentVariable("TEST_LIBRARY");
     const auto broken = home + "/broken";
-    QStringList folders{film, broken};
+    const auto web = qEnvironmentVariable("TEST_WEB");
+    QStringList folders{film, broken, web};
     if (!library.isEmpty())
         folders << library;
     Controller controller(folders);
@@ -69,7 +75,7 @@ void PlasmaTest::playAndRestore() {
     QCOMPARE(root->property("displayName").toString(), target.name);
     QVERIFY(!controller.desktopEnabled());
     QCOMPARE(controller.scenePreview(), !library.isEmpty());
-    QStringList projects{film};
+    QStringList projects = secondary ? QStringList{web, film} : QStringList{film, web};
     if (!library.isEmpty()) {
         const auto beach = library + "/steamapps/common/wallpaper_engine/projects/defaultprojects/beach";
         if (secondary)
@@ -79,37 +85,88 @@ void PlasmaTest::playAndRestore() {
     }
     for (const auto &project : projects) {
         root->setProperty("selectedFolder", project);
+        QVERIFY(root->findChild<QObject *>("playbackNotice")->property("text").toString().isEmpty());
         QTRY_VERIFY2(apply->property("enabled").toBool(), qPrintable(root->property("reason").toString()));
         QVERIFY(QMetaObject::invokeMethod(apply, "click"));
-        if (project == projects.first()) {
+        if (!Desktop::installed(project == web)) {
             QTRY_VERIFY(setup->property("visible").toBool());
             QVERIFY(QMetaObject::invokeMethod(setup, "accept"));
         }
-        QVERIFY(controller.desktopEnabled());
+        QVERIFY(Desktop::installed(project == web));
         QVERIFY(controller.applying());
         QTRY_VERIFY_WITH_TIMEOUT(!controller.applying(), 27000);
         const auto state = current(target);
         qInfo() << "Checking frames and fullscreen on" << target.name;
-        QCOMPARE(state["wallpaperPlugin"], Desktop::pluginId);
+        QCOMPARE(state["wallpaperPlugin"], project == web ? Desktop::webPluginId : Desktop::pluginId);
         const auto options = QJsonDocument::fromJson(state["Project"].toByteArray()).object();
-        QCOMPARE(QFileInfo(QUrl(options["source"].toString()).toLocalFile()).absolutePath(), project);
+        const auto source = QUrl(options["source"].toString()).toLocalFile();
+        if (project == web) {
+            QCOMPARE(options["type"].toString(), "web");
+            QVERIFY(source.startsWith(home + "/.local/share/wallpaper-bridge/web/"));
+        } else {
+            QCOMPARE(QFileInfo(source).absolutePath(), project);
+        }
         QVERIFY(state["Playback"].toString().endsWith("|playing"));
         QCOMPARE(current(other)["wallpaperPlugin"], unchanged["wallpaperPlugin"]);
         QCOMPARE(current(other)["Image"], unchanged["Image"]);
+#ifdef BRIDGE_POINTER_TEST
+        // All session and output checks above must succeed before creating
+        // any input device. Only drive the built-in synthetic page.
+        KWayland::Client::Registry registry;
+        KWayland::Client::FakeInput *pointer = nullptr;
+        if (project == web && web == home + "/web") {
+            using namespace KWayland::Client;
+            auto connection = ConnectionThread::fromApplication(&registry);
+            QVERIFY(connection);
+            registry.create(connection);
+            registry.setup();
+            QTRY_VERIFY(registry.hasInterface(Registry::Interface::FakeInput));
+            const auto seat = registry.interface(Registry::Interface::FakeInput);
+            pointer = registry.createFakeInput(seat.name, seat.version, &registry);
+            QVERIFY(pointer && pointer->isValid());
+            pointer->authenticate("Bridge Plasma test",
+                                  "Check mouse tracking in the temporary Wayland session");
+            qobject_cast<QQuickWindow *>(root)->hide();
+            QTest::qWait(250);
+        }
+#endif
         QImage first;
         for (int i = 0; i < 2; ++i) {
+#ifdef BRIDGE_POINTER_TEST
+            if (pointer) {
+                const auto screen = qGuiApp->screens().at(secondary ? 1 : 0)->geometry();
+                pointer->requestPointerMoveAbsolute(
+                    screen.topLeft() + QPoint((i ? 3 : 1) * screen.width() / 4, screen.height() / 2));
+            }
+#endif
             QTest::qWait(1100);
-            const auto file = home + "/frame" + QString::number(i) + ".png";
+            const auto file = home + (project == web ? "/web-frame" : "/frame") + QString::number(i) + ".png";
             QFile::remove(file);
             QDBusReply<bool> grab = shell.call("grabContainmentImage", target.name, 640, 360, file);
             QVERIFY2(grab.value(), qPrintable(grab.error().message()));
             QTRY_VERIFY(!QImage(file).isNull());
             QImage frame(file);
             QVERIFY(!frame.isNull());
+#ifdef BRIDGE_POINTER_TEST
+            if (pointer) {
+                const auto color = frame.pixelColor(frame.width() / 2, frame.height() / 2);
+                QVERIFY2(i ? (color.red() > 230 && color.green() < 25)
+                           : (color.green() > 230 && color.red() < 25),
+                         qPrintable(color.name()));
+            }
+#endif
             if (i)
                 QVERIFY(frame != first);
             first = frame;
         }
+#ifdef BRIDGE_POINTER_TEST
+        if (pointer) {
+            // KWayland binds v4 here. The protocol's destroy request needs v5,
+            // so drop the local proxy without sending that request.
+            pointer->destroy();
+            qobject_cast<QQuickWindow *>(root)->show();
+        }
+#endif
         QQuickWindow cover;
         cover.setTitle("Fullscreen test");
         cover.setScreen(qGuiApp->screens().first());
@@ -125,9 +182,12 @@ void PlasmaTest::playAndRestore() {
         cover.hide();
         QTRY_VERIFY(current(target)["Playback"].toString().endsWith("|playing"));
     }
+    // Switching the project must not leave the previous wallpaper's
+    // success message visible, even before pressing Apply.
+    root->setProperty("selectedFolder", broken);
+    QVERIFY(root->findChild<QObject *>("playbackNotice")->property("text").toString().isEmpty());
     // A readable file with invalid video data must not get a success status
     // left over from the previous request or lose the original restore point.
-    root->setProperty("selectedFolder", broken);
     QVERIFY(QMetaObject::invokeMethod(apply, "click"));
     QVERIFY(controller.applying());
     QTRY_VERIFY_WITH_TIMEOUT(!controller.applying(), 12000);

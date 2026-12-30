@@ -1,13 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build from the project checkout with makepkg in packaging/arch.
 pkgname=wallpaper-bridge
-pkgver=0.2.0
-pkgrel=1
+pkgver=0.3.1
+pkgrel=2
 license=('GPL-2.0-or-later')
 pkgdesc="Steam Wallpaper Engine library manager and Plasma desktop bridge"
 arch=('x86_64')
 depends=('qt6-base>=6.7' 'qt6-declarative' 'qt6-svg' 'qt6-multimedia' 'qt6-wayland')
-optdepends=('plasma-workspace: KDE Plasma 6 desktop playback'
+optdepends=('qt6-webengine: local web wallpaper playback'
+            'plasma-workspace: KDE Plasma 6 desktop playback'
             'qt6-multimedia-ffmpeg: FFmpeg playback for videos')
 makedepends=('cmake')
 options=('!debug')

@@ -6,6 +6,10 @@
 
 struct Project {
     QString folder, title, type, origin, source, preview, library, problem;
+    bool playable() const {
+        return problem.isEmpty() && !source.isEmpty() &&
+               (type == "video" || type == "scene" || type == "web");
+    }
     QVariantMap details() const;
 };
 

@@ -19,8 +19,12 @@ class Controller : public QObject {
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(QStringList screens READ screens NOTIFY desktopChanged)
     Q_PROPERTY(QString desktopIssue READ desktopIssue NOTIFY desktopChanged)
+    Q_PROPERTY(bool webAvailable READ webAvailable CONSTANT)
+    Q_PROPERTY(bool webEnabled READ webDesktopEnabled NOTIFY desktopChanged)
     Q_PROPERTY(bool desktopEnabled READ desktopEnabled NOTIFY desktopChanged)
     Q_PROPERTY(QString playbackStatus READ playbackStatus NOTIFY playbackChanged)
+    Q_PROPERTY(QString playbackFolder MEMBER playbackFolder NOTIFY playbackChanged)
+    Q_PROPERTY(QString playbackDisplay MEMBER playbackDisplay NOTIFY playbackChanged)
     Q_PROPERTY(bool applying READ applying NOTIFY playbackChanged)
     Q_PROPERTY(bool scenePreview READ scenePreview NOTIFY desktopChanged)
     Q_PROPERTY(QStringList restorable READ restorable NOTIFY desktopChanged)
@@ -39,7 +43,9 @@ class Controller : public QObject {
     bool desktopEnabled() const { return enabled; }
     QString playbackStatus() const { return status; }
     bool applying() const { return poll.isActive(); }
-    Q_INVOKABLE bool enableDesktop();
+    bool webDesktopEnabled() const { return webEnabled; }
+    bool webAvailable() const;
+    Q_INVOKABLE bool enableDesktop(bool web);
     bool scenePreview() const { return module; }
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void updateDesktop();
@@ -62,8 +68,8 @@ class Controller : public QObject {
     void monitor();
     Catalog catalog;
     QStringList folders, temporary, connectors, saved;
-    bool enabled = false;
-    QString status;
+    bool enabled = false, webEnabled = false;
+    QString status, playbackFolder, playbackDisplay;
     Plasma::Request request;
     int attempts = 0;
     QTimer poll;

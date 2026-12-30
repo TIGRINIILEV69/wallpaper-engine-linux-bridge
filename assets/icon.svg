@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#e11d48"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">WE</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge</title>
+  <defs>
+    <linearGradient id="background" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="38.4" y2="128">
+      <stop offset="0" stop-color="#ff745c"/>
+      <stop offset=".5" stop-color="#f52763"/>
+      <stop offset="1" stop-color="#a61376"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#726fb1"/>
+      <stop offset="1" stop-color="#050525"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#background)"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#450b4a" stroke-opacity=".32" transform="translate(0 4)"
+          d="M18 42 31 87Q32 91 35 86L47 55 58 86Q60 90 62 86L77 40H90Q106 40 104 52Q103 61 91 62H85M91 62Q109 62 107 75Q106 88 90 88H78"/>
+    <path stroke="#fff" d="M18 40 31 85Q33 90 35 85L47 53 58 85Q60 90 62 85L77 39"/>
+    <path stroke="#ffe0ef" d="M76 39H90Q106 39 104 51Q103 61 91 62H85M91 62Q109 62 107 75Q106 88 90 88H78"/>
+  </g>
+  <rect x="4.8" y="4.8" width="118.4" height="118.4" rx="28.2" stroke="url(#rim)"
+        stroke-opacity=".32" stroke-width="1.6" fill="none"/>
 </svg>

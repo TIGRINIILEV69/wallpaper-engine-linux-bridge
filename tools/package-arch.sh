@@ -17,7 +17,7 @@ mkdir -p "$source_dir"
 files=(.gitignore .clang-format README.md LICENSE THIRD_PARTY_LICENSES.md CHANGELOG.md
        CMakeLists.txt run.sh assets/icon.svg packaging/arch/PKGBUILD packaging/*.desktop
        src/*.cpp src/*.h ui/*.qml tests/*.cpp tests/*.sh tools/*.sh
-       plasma/metadata.json plasma/contents/config/*.xml plasma/contents/ui/*.qml
+       plasma/metadata.json plasma/web.json plasma/contents/config/*.xml plasma/contents/ui/*.qml
        renderer/CMakeLists.txt renderer/plugin.cpp renderer/qmldir)
 for file in "${files[@]}"; do
     [[ -f "$file" && ! -L "$file" ]] || { echo "Invalid source path $file" >&2; exit 1; }

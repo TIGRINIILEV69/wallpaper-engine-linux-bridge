@@ -4,6 +4,7 @@
 
 #include <QDir>
 #include <QGuiApplication>
+#include <QLibraryInfo>
 #include <QScreen>
 #include <QSettings>
 #include <QtConcurrentRun>
@@ -111,15 +112,20 @@ void Controller::updateDesktop() {
     }
     module = !Desktop::localModules().isEmpty();
     enabled = Desktop::installed();
+    webEnabled = Desktop::installed(true);
     emit desktopChanged();
 }
 
-bool Controller::enableDesktop() {
-    const auto error = Desktop::install();
+bool Controller::webAvailable() const {
+    return QFileInfo(QLibraryInfo::path(QLibraryInfo::QmlImportsPath) + "/QtWebEngine/qmldir").isFile();
+}
+
+bool Controller::enableDesktop(bool web) {
+    const auto error = Desktop::install(web);
     updateDesktop();
     if (!error.isEmpty())
         emit message(error, true);
-    return error.isEmpty() && enabled;
+    return error.isEmpty() && (web ? webEnabled : enabled);
 }
 
 void Controller::saveFolders() {
@@ -149,7 +155,7 @@ Project Controller::validate(const QString &folder) {
             continue;
         auto project = readProject(folder, entry.origin, entry.library);
         if (project.folder == folder && project.type == entry.type && project.source == entry.source &&
-            project.problem.isEmpty() && (entry.type == "scene" || entry.type == "video"))
+            project.playable())
             return project;
     }
     emit message("Project missing, changed or unsupported. Refresh the library.", true);
@@ -181,6 +187,8 @@ void Controller::apply(const QString &folder, const QString &connector, int mode
         return;
     }
     poll.stop();
+    playbackFolder = folder;
+    playbackDisplay = connector;
     const auto error = Plasma::apply(connector, project, {mode, fps, pause, muted, reactive}, request);
     updateDesktop();
     if (error.isEmpty()) {

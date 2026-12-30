@@ -24,18 +24,24 @@ bool hasLocalModule(const QString &base) {
            QFileInfo(base + "/BridgeScene/NOTICES.txt").isFile();
 }
 
-QString stamp(const QString &modules) {
-    return QStringLiteral("Wallpaper Bridge " BRIDGE_VERSION "/") + (modules.isEmpty() ? "video" : "scene");
+QString stamp(const QString &modules, bool web) {
+    const auto kind = web ? "web" : (modules.isEmpty() ? "video" : "scene");
+    return QStringLiteral("Wallpaper Bridge " BRIDGE_VERSION "/") + kind;
 }
 
 const QString ui = "/contents/ui/";
 
-QMap<QString, QString> filesFor(const QString &modules) {
+QMap<QString, QString> filesFor(const QString &modules, bool web) {
     QMap<QString, QString> files;
     for (const auto &name : {"/metadata.json", "/contents/config/main.xml", "/contents/ui/config.qml",
                              "/contents/ui/main.qml", "/contents/ui/Fullscreen.qml"})
         files.insert(name, QString(":/plasma") + name);
-    files.insert(ui + "VideoPlayer.qml", ":/ui/VideoPlayer.qml");
+    if (web) {
+        files.insert("/metadata.json", ":/plasma/web.json");
+        files.insert(ui + "WebPlayer.qml", ":/ui/WebPlayer.qml");
+    } else {
+        files.insert(ui + "VideoPlayer.qml", ":/ui/VideoPlayer.qml");
+    }
     files.insert("/LICENSE", ":/LICENSE");
     files.insert("/THIRD_PARTY_LICENSES.md", ":/THIRD_PARTY_LICENSES.md");
     if (!modules.isEmpty()) {
@@ -48,8 +54,8 @@ QMap<QString, QString> filesFor(const QString &modules) {
 }
 } // namespace
 
-QString packagePath() {
-    return dataDir() + "/plasma/wallpapers/" + pluginId;
+QString packagePath(bool web) {
+    return dataDir() + "/plasma/wallpapers/" + (web ? webPluginId : pluginId);
 }
 
 QString localModules() {
@@ -68,12 +74,12 @@ QString localModules() {
     return hasLocalModule(deployed) ? deployed : QString();
 }
 
-bool installed() {
-    const auto path = packagePath();
-    const auto modules = localModules();
-    if (QFileInfo(path).isSymLink() || read(path + "/bridge-version") != stamp(modules).toUtf8())
+bool installed(bool web) {
+    const auto path = packagePath(web);
+    const auto modules = web ? QString() : localModules();
+    if (QFileInfo(path).isSymLink() || read(path + "/bridge-version") != stamp(modules, web).toUtf8())
         return false;
-    const auto files = filesFor(modules);
+    const auto files = filesFor(modules, web);
     for (const auto &[name, source] : files.asKeyValueRange()) {
         const auto dest = path + name;
         const QFileInfo info(dest);
@@ -87,10 +93,10 @@ bool installed() {
     return true;
 }
 
-QString install() {
-    if (installed())
+QString install(bool web) {
+    if (installed(web))
         return {};
-    const auto path = packagePath();
+    const auto path = packagePath(web);
     const auto parent = QFileInfo(path).absolutePath();
     if (!QDir().mkpath(parent))
         return "Cannot create your Plasma wallpapers folder.";
@@ -98,20 +104,20 @@ QString install() {
     if (QFileInfo(path).isSymLink() ||
         (update && !read(path + "/bridge-version").startsWith("Wallpaper Bridge ")))
         return "An unmanaged folder already exists at " + path + ". It was left untouched.";
-    const auto modules = localModules();
+    const auto modules = web ? QString() : localModules();
     QTemporaryDir stage(parent + "/.bridge-XXXXXX");
     const auto dir = stage.path() + "/package";
     if (!stage.isValid())
         return "Cannot stage the desktop component.";
     // Keep playback self-contained, including after this checkout moves.
-    const auto filesToInstall = filesFor(modules);
+    const auto filesToInstall = filesFor(modules, web);
     for (const auto &[name, source] : filesToInstall.asKeyValueRange()) {
         const auto dest = dir + name;
         if (!QDir().mkpath(QFileInfo(dest).absolutePath()) || !QFile::copy(source, dest))
             return "Cannot install the wallpaper component file " + name;
     }
     QFile marker(dir + "/bridge-version");
-    const auto version = stamp(modules).toUtf8();
+    const auto version = stamp(modules, web).toUtf8();
     if (!marker.open(QFile::WriteOnly) || marker.write(version) != version.size() || !marker.flush())
         return "Cannot write the desktop version.";
     marker.close();

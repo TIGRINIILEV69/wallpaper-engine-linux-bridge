@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "io.github.wallpaperbridge.webview",
+        "Name": "Wallpaper Bridge Interactive Web",
+        "Description": "Play a local web wallpaper selected in Wallpaper Bridge",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "GPL-2.0-or-later",
+        "Version": "0.3.1"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}

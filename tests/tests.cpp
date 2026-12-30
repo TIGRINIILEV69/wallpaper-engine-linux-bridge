@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "desktop.h"
 #include "plasma.h"
+#include "web.h"
 #include <QJsonObject>
 
 #include <QDir>
@@ -24,6 +25,7 @@ class BridgeTests : public QObject {
     void steamLibraries();
     void legacyAndLocal();
     void rejectInvalidPaths();
+    void localWeb();
     void rendererMapping();
     void desktopSetup();
 };
@@ -110,6 +112,43 @@ void BridgeTests::rejectInvalidPaths() {
     QVERIFY(!readProject(folder, "Local", {}).problem.isEmpty());
 }
 
+void BridgeTests::localWeb() {
+    const auto folder = tmp.path() + "/web page";
+    const auto output = tmp.path() + "/snapshots";
+    const auto entry = folder + "/index.html";
+    const QByteArray html = R"(<body title="a&b"><script>const text = "</iframe>";</script></body>)";
+    put(entry, html);
+    put(folder + "/project.json", R"({"type":"web","file":"index.html"})");
+    const auto project = readProject(folder, "Workshop", {});
+    QVERIFY(project.playable());
+    QCOMPARE(project.source, entry);
+    const auto snapshot = Web::snapshot(project.source, output);
+    QVERIFY(snapshot.startsWith(output + "/"));
+    QFile cached(snapshot);
+    QVERIFY(cached.open(QFile::ReadOnly));
+    const auto data = cached.readAll();
+    QVERIFY(data.contains("default-src 'none'"));
+    QVERIFY(data.contains("sandbox=\"allow-scripts\""));
+    QVERIFY(data.contains("&quot;a&amp;b&quot;"));
+    QVERIFY(!data.contains("allow-same-origin"));
+    QCOMPARE(Web::snapshot(entry, output), snapshot);
+    QFile original(entry);
+    QVERIFY(original.open(QFile::ReadOnly));
+    QCOMPARE(original.readAll(), html);
+    put(tmp.path() + "/outside.html", html);
+    QVERIFY(QFile::link(tmp.path() + "/outside.html", folder + "/link.html"));
+    for (const auto &name :
+         {"../outside.html", "link.html", "https://example.com/index.html", "missing.html"}) {
+        put(folder + "/project.json", QJsonDocument(QJsonObject{{"type", "web"}, {"file", name}}).toJson());
+        QVERIFY(!readProject(folder, "Local", {}).playable());
+    }
+    put(entry);
+    QVERIFY(Web::snapshot(entry, output).isEmpty());
+    QVERIFY(QFile::resize(entry, Web::maxSize + 1));
+    put(folder + "/project.json", R"({"type":"web","file":"index.html"})");
+    QVERIFY(!readProject(folder, "Local", {}).playable());
+}
+
 void BridgeTests::rendererMapping() {
     Project p;
     p.folder = "/folder/421";
@@ -126,7 +165,7 @@ void BridgeTests::rendererMapping() {
     QCOMPARE(data["mode"].toInt(), 2);
     QVERIFY(data["reactive"].toBool());
     Plasma::Request request;
-    p.type = "web";
+    p.type = "application";
     QVERIFY(!Plasma::apply("", p, {}, request).isEmpty());
 }
 
@@ -168,6 +207,16 @@ void BridgeTests::desktopSetup() {
     QCOMPARE(Desktop::localModules(), path + "/contents/ui");
     QVERIFY(Desktop::installed());
     QVERIFY(QFileInfo::exists(path + "/contents/ui/BridgeScene/NOTICES.txt"));
+    QVERIFY(Desktop::owns(Desktop::legacyWebPluginId));
+    QVERIFY(Desktop::owns(Desktop::webPluginId));
+    QVERIFY(!Desktop::owns("org.kde.image"));
+    QVERIFY(!Desktop::installed(true));
+    QCOMPARE(Desktop::install(true), QString());
+    QVERIFY(Desktop::installed(true));
+    QVERIFY(Desktop::installed());
+    QVERIFY(QFileInfo::exists(Desktop::packagePath(true) + "/contents/ui/WebPlayer.qml"));
+    QVERIFY(!QFileInfo::exists(Desktop::packagePath(true) + "/contents/ui/BridgeScene"));
+    QVERIFY(!QFileInfo::exists(path + "/contents/ui/WebPlayer.qml"));
 }
 
 QTEST_GUILESS_MAIN(BridgeTests)

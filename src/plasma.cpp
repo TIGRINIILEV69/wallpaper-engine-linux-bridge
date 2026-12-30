@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "plasma.h"
 #include "desktop.h"
+#include "web.h"
+#include <QStandardPaths>
 #include <QUuid>
 
 #include <QDBusConnection>
@@ -100,10 +102,9 @@ QVariantMap parameters(const Project &project, const Options &options, const QSt
 }
 
 QString apply(const QString &connector, const Project &project, const Options &options, Request &request) {
-    if (!project.problem.isEmpty() || project.source.isEmpty() ||
-        (project.type != "scene" && project.type != "video"))
-        return "Only valid scenes and videos can be applied.";
-    if (!Desktop::installed())
+    if (!project.playable())
+        return "Choose a playable project.";
+    if (!Desktop::installed(project.type == "web"))
         return "Enable desktop playback first.";
     if (project.type == "scene" && Desktop::localModules().isEmpty())
         return "Scene support is missing.";
@@ -116,14 +117,24 @@ QString apply(const QString &connector, const Project &project, const Options &o
     if (plugin.isEmpty())
         return "Cannot read this display’s wallpaper. An up-to-date Plasma 6 session is required.";
     request = {display, QUuid::createUuid().toString(QUuid::WithoutBraces)};
-    const auto values = parameters(project, options, request.id);
+    auto playback = project;
+    if (project.type == "web") {
+        const auto data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
+        playback.source = Web::snapshot(project.source, data + "/wallpaper-bridge/web");
+        if (playback.source.isEmpty())
+            return "Could not prepare the local web wallpaper.";
+    }
+    const auto values = parameters(playback, options, request.id);
     QSettings settings;
+    // The web player has its own package so existing 0.2 desktops can
+    // switch to it without restarting Plasma or replacing a running player.
+    // Preserve the original restore point across both Bridge packages.
     // Plasma stores separate settings groups per wallpaper plugin. Re-selecting
     // the old plugin restores its settings. For an existing renderer, snapshot
     // only the keys this application changes.
-    if (plugin != Desktop::pluginId || !canRestore(display)) {
+    if (!Desktop::owns(plugin) || !canRestore(display)) {
         QVariantMap backup;
-        if (plugin == Desktop::pluginId) {
+        if (Desktop::owns(plugin)) {
             for (const auto &key : values.keys())
                 if (previous.contains(key))
                     backup.insert(key, previous.value(key));
@@ -133,12 +144,12 @@ QString apply(const QString &connector, const Project &project, const Options &o
         if (settings.status() != QSettings::NoError)
             return "Cannot save the previous wallpaper. Check your settings directory.";
     }
-    return change(display, Desktop::pluginId, values);
+    return change(display, project.type == "web" ? Desktop::webPluginId : Desktop::pluginId, values);
 }
 
 QString playback(const Request &request) {
     const auto after = current(request.display);
-    if (after.value("wallpaperPlugin") != Desktop::pluginId)
+    if (!Desktop::owns(after.value("wallpaperPlugin").toString()))
         return "changed";
     const auto state = after.value("Playback").toString();
     const auto prefix = request.id + "|";
@@ -160,7 +171,7 @@ QString restore(const QString &connector) {
     const auto backup = settings.value(display.key()).toMap();
     if (backup.value("plugin").toString().isEmpty())
         return "No previous wallpaper saved for this display and activity.";
-    if (current(display).value("wallpaperPlugin") != Desktop::pluginId)
+    if (!Desktop::owns(current(display).value("wallpaperPlugin").toString()))
         return "Another wallpaper is active. Leaving it unchanged.";
     error = change(display, backup.value("plugin").toString(), backup.value("values").toMap());
     if (error.isEmpty())

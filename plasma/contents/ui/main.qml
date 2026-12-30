@@ -36,14 +36,14 @@ WallpaperItem {
         if (!encoded) return
         try {
             project = JSON.parse(encoded)
-            if (!["scene", "video"].includes(project.type) || !project.source.startsWith("file:///"))
+            if (!["scene", "video", "web"].includes(project.type) || !project.source.startsWith("file:///"))
                 throw Error()
         } catch (_) {
             errorMessage = "Open Wallpaper Bridge and choose a valid local wallpaper."
             return
         }
         report("loading")
-        player.setSource(project.type === "scene" ? "Scene.qml" : "VideoPlayer.qml", {project: project})
+        player.setSource(project.type === "scene" ? "Scene.qml" : project.type === "web" ? "WebPlayer.qml" : "VideoPlayer.qml", {project: project})
         player.active = true
     }
     onEncodedChanged: Qt.callLater(loadProject)

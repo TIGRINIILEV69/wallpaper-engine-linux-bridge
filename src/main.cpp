@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "controller.h"
 #include "desktop.h"
+#include "web.h"
+#include <QTemporaryDir>
 
 #include <QCommandLineParser>
 #include <QDir>
@@ -34,7 +36,7 @@ int main(int argc, char **argv) {
     parser.addVersionOption();
     parser.addOption({"scan", "Print library information as JSON and exit."});
     parser.addOption({"library", "Also scan a Steam library or project folder.", "directory"});
-    parser.addOption({"preview", "Preview a trusted video or scene project.", "directory"});
+    parser.addOption({"preview", "Preview a trusted video, web or scene project.", "directory"});
     parser.process(app);
     const auto roots = steamRoots(QDir::homePath());
     const auto extras = QSettings().value("folders").toStringList() + parser.values("library");
@@ -48,6 +50,7 @@ int main(int argc, char **argv) {
         return 0;
     }
     std::unique_ptr<Controller> controller;
+    std::unique_ptr<QTemporaryDir> previewDir;
     QQmlApplicationEngine engine;
     if (parser.isSet("preview")) {
         // The parent already resolved the asset library. Avoid rescanning every
@@ -56,11 +59,18 @@ int main(int argc, char **argv) {
         if (!QDir(library + "/steamapps/common/wallpaper_engine/assets").exists())
             library = discover(roots, extras).engine;
         const auto project = readProject(parser.value("preview"), "Local", library);
-        if (!project.problem.isEmpty() || (project.type != "scene" && project.type != "video")) {
+        if (!project.playable()) {
             qWarning() << "Cannot preview this project." << project.problem;
             return 1;
         }
         auto item = project.details();
+        if (project.type == "web") {
+            previewDir = std::make_unique<QTemporaryDir>();
+            const auto page = Web::snapshot(project.source, previewDir->path());
+            if (page.isEmpty())
+                return 1;
+            item["source"] = QUrl::fromLocalFile(page).toString(QUrl::FullyEncoded);
+        }
         if (project.type == "scene") {
             const auto modules = Desktop::localModules();
             if (modules.isEmpty()) {

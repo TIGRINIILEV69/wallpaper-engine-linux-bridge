@@ -15,6 +15,30 @@ export HOME=$isolate XDG_RUNTIME_DIR=$isolate/runtime XDG_CONFIG_HOME=$isolate/.
 export XDG_DATA_DIRS="/usr/share:/usr/local/share"
 unset WALLPAPER_BRIDGE_MODULES
 if [[ -n $TEST_LIBRARY ]]; then export WALLPAPER_BRIDGE_MODULES="$PWD/build/local"; fi
+if [[ -z ${TEST_WEB:-} ]]; then
+    export TEST_WEB="$HOME/web"
+    mkdir "$TEST_WEB"
+    echo '{"type":"web","file":"index.html"}' > "$TEST_WEB/project.json"
+    cat > "$TEST_WEB/index.html" <<'HTML'
+<!doctype html><body style="margin:0"><canvas style="width:100vw;height:100vh"></canvas><script>
+let pointerX, moved = false;
+window.addEventListener("pointermove", e => {
+    if (e.isPrimary && e.pointerType === "mouse") pointerX = e.clientX;
+});
+document.querySelector("canvas").addEventListener("mousemove", e => {
+    if (Math.abs(e.clientX - pointerX) < 1 && e.buttons === 0) {
+        moved = true;
+        document.body.style.backgroundColor = e.clientX < innerWidth / 2 ? "#00ff00" : "#ff0000";
+    }
+});
+function tick(time) {
+    if (!moved) document.body.style.backgroundColor = "hsl(" + (time / 10) + " 80% 50%)";
+    requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+HTML
+fi
 export TEST_APP="${TEST_APP:-$PWD/build/wallpaper-bridge}"
 unset DBUS_SESSION_BUS_ADDRESS DISPLAY WAYLAND_DISPLAY SESSION_MANAGER XAUTHORITY KDE_FULL_SESSION XDG_ACTIVATION_TOKEN QML_IMPORT_PATH QML2_IMPORT_PATH QT_WAYLAND_RECONNECT
 export QT_QPA_PLATFORM=wayland XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY=wayland-test QT_QPA_PLATFORMTHEME=kde QT_FORCE_STDERR_LOGGING=1
@@ -48,12 +72,14 @@ check_preview() {
     wait "$viewer" 2>/dev/null || true
     grep -q "$kind frame received" "$log"
 }
+check_preview Web "$TEST_WEB"
 check_preview Video "$HOME/film"
 if [[ -n $TEST_LIBRARY ]]; then
     check_preview Scene "$TEST_LIBRARY/steamapps/common/wallpaper_engine/projects/defaultprojects/beach" --library "$TEST_LIBRARY"
 fi
 timeout -k 2 80 ./build/bridge-plasma-smoke >"$HOME/smoke.log" 2>&1
 tail -n 2 "$HOME/smoke.log"
+kpackagetool6 -t Plasma/Wallpaper -r io.github.wallpaperbridge.webview
 kpackagetool6 -t Plasma/Wallpaper -r io.github.wallpaperbridge.desktop
 test ! -d "$XDG_DATA_HOME/plasma/wallpapers/io.github.wallpaperbridge.desktop"
 SHELL

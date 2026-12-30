@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "catalog.h"
+#include "web.h"
 
 #include <QDir>
 #include <QJsonDocument>
@@ -110,7 +111,9 @@ Project readProject(const QString &folder, const QString &origin, const QString 
     if (p.type == "video")
         p.source = member(p.folder, name, videos);
     else if (p.type == "web") {
-        p.problem = "Web projects show their cover only. This version does not run web content.";
+        p.source = member(p.folder, name, {"html", "htm"});
+        if (!p.source.isEmpty() && QFileInfo(p.source).size() > Web::maxSize)
+            p.problem = "This web page exceeds the 32 MiB limit.";
     } else if (p.type == "scene") {
         const bool packed = !member(p.folder, "scene.pkg", {"pkg"}).isEmpty();
         p.source = member(p.folder, name, {"json"}, packed);
