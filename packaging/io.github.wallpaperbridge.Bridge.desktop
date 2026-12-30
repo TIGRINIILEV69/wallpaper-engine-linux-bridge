@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Type=Application
+Name=Wallpaper Bridge
+GenericName=Live Wallpaper Manager
+Comment=Browse Steam Wallpaper Engine projects and set live wallpapers
+Exec=wallpaper-bridge
+Icon=io.github.wallpaperbridge.Bridge
+Categories=Utility;Qt;
+Keywords=Wallpaper Engine;Steam;Workshop;Plasma;
+Terminal=false

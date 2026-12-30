@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+cmake_minimum_required(VERSION 3.22)
+project(BridgeScene LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Quick Qml)
+set(BUILD_QML ON CACHE BOOL "Build the renderer's Qt Quick adapter")
+add_subdirectory("${SCENE_SOURCE}" upstream EXCLUDE_FROM_ALL)
+add_library(BridgeScene MODULE plugin.cpp)
+set_target_properties(BridgeScene PROPERTIES AUTOMOC ON CXX_VISIBILITY_PRESET hidden)
+target_link_libraries(BridgeScene PRIVATE Qt6::Quick wescene-renderer-qml wpAudio)
+target_link_options(BridgeScene PRIVATE -Wl,-z,defs -Wl,-z,nodelete -Wl,--exclude-libs,ALL)
+install(TARGETS BridgeScene DESTINATION BridgeScene)
+install(FILES qmldir DESTINATION BridgeScene)

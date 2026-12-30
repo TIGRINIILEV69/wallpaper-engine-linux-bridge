@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "io.github.wallpaperbridge.desktop",
+        "Name": "Wallpaper Bridge",
+        "Description": "Play a video or scene selected in Wallpaper Bridge",
+        "Icon": "preferences-desktop-wallpaper",
+        "License": "GPL-2.0-or-later",
+        "Version": "0.2.0"
+    },
+    "X-KDE-ParentApp": "org.kde.plasmashell"
+}

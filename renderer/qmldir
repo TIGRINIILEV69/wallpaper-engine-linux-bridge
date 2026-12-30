@@ -1,0 +1,3 @@
+module BridgeScene
+plugin BridgeScene
+classname BridgeScenePlugin
