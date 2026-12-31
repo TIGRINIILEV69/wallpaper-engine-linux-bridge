@@ -17,7 +17,9 @@ From the project directory on a machine with the dependencies below, run the lau
 3. Choose a display in the sidebar. On first use, select **Enable & apply** and confirm. Web playback has its own component, so the first web project asks separately. This installs the Bridge wallpaper for your account only, then changes that display on the current KDE activity. No administrator access is needed. Later changes use **Apply wallpaper**.
 4. Wait for the first frame confirmation. Plasma keeps playing when you close Bridge. **Restore previous wallpaper** brings back the previous wallpaper on that display and activity. You can also select **Image** in Plasma's desktop wallpaper settings.
 
-Bridge mutes audio by default, disables system audio capture and requests a 30 FPS scene limit. **Pause in fullscreen** applies to the covered display. **React to system audio** enables audio capture for supporting scenes. A separate preview process provides crash isolation. Scenes may contain scripts, and the desktop player runs inside Plasma. Only load projects you trust.
+Bridge starts muted. Set **Volume** from 0 to 100%, turn off **Mute wallpaper**, then open **Live preview** or choose **Apply wallpaper**. The gallery remembers the level. Dragging the slider in the preview adjusts only that window and unmutes it above zero. To change the desktop volume, adjust the gallery slider and apply again. Some wallpapers have no soundtrack. **React to system audio** separately lets compatible scenes respond to sounds playing on your computer. Capture is off by default.
+
+Bridge requests a 30 FPS scene limit. **Pause in fullscreen** applies to the covered display. A separate preview process provides crash isolation. Scenes may contain scripts, and the desktop player runs inside Plasma. Only load projects you trust.
 
 **Steam Workshop** opens the Workshop in your browser. The gallery watches library directories and manifests. Use **Refresh** after downloads or to detect new modules. **Ctrl+F** focuses search.
 
@@ -53,6 +55,7 @@ The launcher also builds and updates the app on demand. The following diagnostic
 ./run.sh --scan
 ./run.sh --library "/path/to/SteamLibrary"
 ./run.sh --preview "/path/to/project"
+./run.sh --preview "/path/to/project" --unmute --volume 35
 ```
 
 ## Optional scene support
@@ -80,7 +83,7 @@ Run as a regular user on x86-64 Arch or CachyOS with the app dependencies instal
 The script uses a clean copy of the archived source, runs the tests through `makepkg`, and places the unsigned package, corresponding source archive and checksums under `build/packages`. To install the app, review the package transaction requested by this command.
 
 ```sh
-sudo pacman -U ./build/packages/wallpaper-bridge-0.3.1-2-x86_64.pkg.tar.zst
+sudo pacman -U ./build/packages/wallpaper-bridge-0.3.1-3-x86_64.pkg.tar.zst
 ```
 
 Open **Wallpaper Bridge** from the application menu. No third-party wallpaper plugin is required for videos.

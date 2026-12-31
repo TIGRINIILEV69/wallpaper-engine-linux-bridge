@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Ribbon W</title>
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="24" y1="4" x2="101" y2="124">
+      <stop offset="0" stop-color="#37224f"/>
+      <stop offset="0.5" stop-color="#19112f"/>
+      <stop offset="1" stop-color="#100d20"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="22" y1="37" x2="44" y2="96">
+      <stop offset="0" stop-color="#ffbe78"/>
+      <stop offset="0.5" stop-color="#ff5263"/>
+      <stop offset="1" stop-color="#cb134c"/>
+    </linearGradient>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="45" y1="93" x2="61" y2="44">
+      <stop offset="0" stop-color="#ff688a"/>
+      <stop offset="0.5" stop-color="#ff307b"/>
+      <stop offset="1" stop-color="#b80f61"/>
+    </linearGradient>
+    <linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="62" y1="44" x2="83" y2="98">
+      <stop offset="0" stop-color="#fff0bc"/>
+      <stop offset="0.5" stop-color="#ff806a"/>
+      <stop offset="1" stop-color="#f72b61"/>
+    </linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="86" y1="97" x2="103" y2="30">
+      <stop offset="0" stop-color="#bf196b"/>
+      <stop offset="0.5" stop-color="#ff3478"/>
+      <stop offset="1" stop-color="#ff9082"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#tile)"/>
+  <path fill="url(#left)" d="M14 34H27Q34 34 36 41L49 91 44 94H41Q34 94 32 87Z"/>
+  <path fill="url(#rise)" d="M33 89Q37 94 42 79L54 43Q56 37 63 37H66L71 45 55 88Q53 94 47 94H41Q35 94 33 89Z"/>
+  <path fill="url(#fall)" d="M54 43Q58 35 63 51L75 88Q77 94 84 94H87L92 86 76 43Q74 37 68 37H62Q56 37 54 43Z"/>
+  <path fill="url(#right)" d="M76 90Q81 95 85 80L98 38Q100 31 107 31H115L99 87Q97 94 90 94H84Q78 94 76 90Z"/>
+</svg>

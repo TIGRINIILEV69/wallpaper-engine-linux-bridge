@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Fusion WB</title>
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="31" y1="3" x2="97" y2="125">
+      <stop offset="0" stop-color="#ff975a"/>
+      <stop offset="0.37" stop-color="#ff4265"/>
+      <stop offset="0.7" stop-color="#e51c69"/>
+      <stop offset="1" stop-color="#a81770"/>
+    </linearGradient>
+    <linearGradient id="letter" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="107" y2="94">
+      <stop offset="0" stop-color="#fff9da"/>
+      <stop offset="1" stop-color="#ffd5cb"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="33" fill="url(#tile)"/>
+  <path fill="url(#letter)" fill-rule="evenodd" d="M76 37H93C114 37 118 57 107 64C122 70 116 92 96 92H59ZM83 49 80 59H91C100 59 102 49 94 49ZM77 70 74 80H94C103 80 104 70 96 70Z"/>
+  <path fill="#fff" d="M13 37H27L35 71 44 45Q45 41 50 41H55L65 71 72 37H86L73 86Q71 92 65 92H59L49 64 41 87Q39 92 33 92H27Z"/>
+</svg>

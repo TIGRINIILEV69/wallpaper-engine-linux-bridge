@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Pixel Dusk</title>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="16" y1="1" x2="16" y2="19">
+      <stop offset="0" stop-color="#332377"/>
+      <stop offset="0.37" stop-color="#9a39db"/>
+      <stop offset="0.75" stop-color="#f74996"/>
+      <stop offset="1" stop-color="#ff9663"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="16" y1="6" x2="16" y2="22">
+      <stop offset="0" stop-color="#ffffaa"/>
+      <stop offset="0.5" stop-color="#ffbd47"/>
+      <stop offset="1" stop-color="#ff6d54"/>
+    </linearGradient>
+    <linearGradient id="lake" gradientUnits="userSpaceOnUse" x1="16" y1="19" x2="16" y2="31">
+      <stop offset="0" stop-color="#fc5798"/>
+      <stop offset="0.5" stop-color="#783ada"/>
+      <stop offset="1" stop-color="#26217d"/>
+    </linearGradient>
+  </defs>
+  <g transform="scale(4)">
+    <path fill="url(#sky)" d="M5 1H27V2H29V3H30V5H31V24H1V5H2V3H3V2H5Z"/>
+    <path fill="#fff3f6" d="M5 6H6V7H7V8H6V9H5V8H4V7H5ZM9 4H10V5H9ZM23 5H24V6H23ZM26 9H27V10H28V11H27V12H26V11H25V10H26Z"/>
+    <path fill="url(#sun)" d="M13 6H19V7H21V8H22V9H23V11H24V13H8V11H9V9H10V8H11V7H13ZM8 14H24V16H8ZM9 17H23V19H9Z"/>
+    <path fill="#913cb9" d="M1 13H5V12H7V13H8V14H10V16H12V17H13V18H19V17H20V16H22V15H25V14H26V13H29V12H31V22H1Z"/>
+    <path fill="url(#lake)" d="M1 19H31V27H30V29H29V30H27V31H5V30H3V29H2V27H1Z"/>
+    <path fill="#ffb55b" d="M11 19H21V20H11ZM13 21H20V22H13ZM12 23H18V24H12Z"/>
+    <path fill="#ff7ab3" d="M15 25H19V26H15ZM14 27H17V28H14Z"/>
+    <path fill="#46208c" d="M1 13H3V14H6V15H7V16H9V18H11V19H14V20H1ZM20 19H23V17H25V16H27V15H30V14H31V20H20Z"/>
+    <path fill="#21114c" d="M1 17H2V15H3V13H4V11H5V13H6V15H7V17H6V18H7V19H8V20H10V21H12V22H6V23H8V24H1ZM31 15H30V16H29V14H28V16H27V18H26V19H25V20H23V21H21V22H27V23H25V24H31Z"/>
+    <path fill="#261453" d="M1 23H4V24H7V25H9V26H10V27H12V28H13V29H20V28H22V26H24V25H26V24H29V23H31V27H30V29H29V30H27V31H5V30H3V29H2V27H1Z"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Paper Peak</title>
+  <defs>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="24" y1="6" x2="78" y2="87">
+      <stop offset="0" stop-color="#fffbed"/>
+      <stop offset="1" stop-color="#ffe6ba"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="64" y1="19" x2="64" y2="72">
+      <stop offset="0" stop-color="#ff373c"/>
+      <stop offset="1" stop-color="#ff8645"/>
+    </linearGradient>
+    <linearGradient id="rock" gradientUnits="userSpaceOnUse" x1="42" y1="51" x2="78" y2="116">
+      <stop offset="0" stop-color="#216774"/>
+      <stop offset="1" stop-color="#0b374c"/>
+    </linearGradient>
+    <linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="30" y1="79" x2="51" y2="124">
+      <stop offset="0" stop-color="#153d4e"/>
+      <stop offset="1" stop-color="#071c32"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="84" y1="86" x2="102" y2="105">
+      <stop offset="0" stop-color="#fff9da"/>
+      <stop offset="0.5" stop-color="#ffca75"/>
+      <stop offset="1" stop-color="#f37238"/>
+    </linearGradient>
+  </defs>
+  <path fill="#d9784d" d="M7 25Q7 8 24 8H104Q121 8 121 25V87L85 123H24Q7 123 7 106Z"/>
+  <path fill="url(#paper)" d="M7 22Q7 5 24 5H104Q121 5 121 22V84L85 120H24Q7 120 7 103Z"/>
+  <circle cx="67" cy="47" r="29" fill="url(#sun)"/>
+  <path fill="#fff4d9" d="M7 46H46Q52 46 52 49H7ZM81 34H121V38H73Q73 34 81 34Z"/>
+  <path fill="#689b96" d="M7 61 19 56 48 73 87 75 106 59 121 54V84L91 101H7Z"/>
+  <path fill="url(#rock)" d="M7 89Q37 74 53 53L64 39Q66 37 68 39L83 57Q97 73 121 83V84L85 120H24Q7 120 7 103Z"/>
+  <path fill="#fdf9dc" d="M42 65 64 39Q66 37 68 39L89 64 76 57 78 64 67 54 57 68 58 58Z"/>
+  <path fill="#38848a" d="M67 54 57 68 58 58 42 65 27 79 49 68 42 78 59 69Z"/>
+  <path fill="url(#dark)" d="M7 75Q31 76 55 93Q73 78 98 77L121 84 85 120H24Q7 120 7 103Z"/>
+  <path fill="#062035" d="M19 30Q25 28 29 34Q31 28 39 27Q32 31 30 39Q26 33 19 30ZM90 47Q95 45 100 48Q103 43 108 43Q103 47 101 53Q96 48 90 47Z"/>
+  <path fill="#05172c" d="M71 120Q79 110 78 96Q78 82 94 82L121 84 85 120Z"/>
+  <path fill="url(#fold)" d="M85 120V100Q85 84 101 84H121Z"/>
+</svg>

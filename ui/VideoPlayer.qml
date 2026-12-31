@@ -24,7 +24,10 @@ VideoOutput {
     MediaPlayer {
         id: player
         videoOutput: output
-        audioOutput: AudioOutput { muted: output.project.muted ?? true }
+        audioOutput: AudioOutput {
+            volume: (output.project.volume ?? 100) / 100
+            muted: output.project.muted ?? true
+        }
         loops: MediaPlayer.Infinite
         source: output.project.source
         Component.onCompleted: play()

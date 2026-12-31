@@ -37,6 +37,8 @@ int main(int argc, char **argv) {
     parser.addOption({"scan", "Print library information as JSON and exit."});
     parser.addOption({"library", "Also scan a Steam library or project folder.", "directory"});
     parser.addOption({"preview", "Preview a trusted video, web or scene project.", "directory"});
+    parser.addOption({"unmute", "Enable the wallpaper's own sound in the preview."});
+    parser.addOption({"volume", "Preview volume from 0 to 100 percent.", "percent", "100"});
     parser.process(app);
     const auto roots = steamRoots(QDir::homePath());
     const auto extras = QSettings().value("folders").toStringList() + parser.values("library");
@@ -63,7 +65,13 @@ int main(int argc, char **argv) {
             qWarning() << "Cannot preview this project." << project.problem;
             return 1;
         }
+        bool validVolume;
+        const int volume = parser.value("volume").toInt(&validVolume);
+        if (!validVolume || volume < 0 || volume > 100)
+            parser.showHelp(1);
         auto item = project.details();
+        item["volume"] = volume;
+        item["muted"] = !parser.isSet("unmute");
         if (project.type == "web") {
             previewDir = std::make_unique<QTemporaryDir>();
             const auto page = Web::snapshot(project.source, previewDir->path());

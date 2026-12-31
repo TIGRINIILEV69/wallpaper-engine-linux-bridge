@@ -8,6 +8,14 @@ Item {
     property bool paused: false
     property bool ready: false
     property string failure
+    readonly property real level: (project.volume ?? 100) / 100
+    function sendVolume() {
+        if (ready)
+            view.runJavaScript("window.frames[0]?.postMessage({bridgeVolume:" +
+                               JSON.stringify(level) + "}, '*')")
+    }
+    onLevelChanged: sendVolume()
+    onReadyChanged: sendVolume()
     // Folder View sits above the wallpaper. Observe the desktop window
     // without grabbing clicks, wheel events, drags or keyboard focus.
     readonly property bool desktop: !!project.request
@@ -54,13 +62,14 @@ Item {
             offTheRecord: true
             onDownloadRequested: download => download.cancel()
         }
-        audioMuted: root.paused || (root.project.muted ?? true)
+        audioMuted: root.paused || !root.level || (root.project.muted ?? true)
         settings {
             localContentCanAccessRemoteUrls: false
             localContentCanAccessFileUrls: false
             javascriptCanOpenWindows: false
             javascriptCanAccessClipboard: false
-            playbackRequiresUserGesture: root.project.muted ?? true
+            // A muted preview can be unmuted from outside the web page.
+            playbackRequiresUserGesture: root.desktop && (root.project.muted ?? true)
             webGLEnabled: true
             fullScreenSupportEnabled: false
             focusOnNavigationEnabled: false

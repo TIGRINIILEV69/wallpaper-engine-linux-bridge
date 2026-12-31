@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Light Layers</title>
+  <defs>
+    <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="4" y1="90" x2="116" y2="82">
+      <stop offset="0" stop-color="#5151ff"/>
+      <stop offset="0.53" stop-color="#882fe9"/>
+      <stop offset="1" stop-color="#ed46da"/>
+    </linearGradient>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="12" y1="53" x2="117" y2="74">
+      <stop offset="0" stop-color="#05d4f7"/>
+      <stop offset="0.42" stop-color="#1373f9"/>
+      <stop offset="0.72" stop-color="#8842fe"/>
+      <stop offset="1" stop-color="#f67aff"/>
+    </linearGradient>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="21" y1="15" x2="99" y2="68">
+      <stop offset="0" stop-color="#0cddfa"/>
+      <stop offset="0.42" stop-color="#7dfff8"/>
+      <stop offset="0.66" stop-color="#64c4ff"/>
+      <stop offset="1" stop-color="#5071ff"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="42" y1="38" x2="77" y2="73">
+      <stop offset="0" stop-color="#23bbff"/>
+      <stop offset="0.5" stop-color="#384aff"/>
+      <stop offset="1" stop-color="#a232ff"/>
+    </linearGradient>
+    <linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="23" y1="30" x2="106" y2="58">
+      <stop offset="0" stop-color="#9effea"/>
+      <stop offset="0.5" stop-color="#fbfffc"/>
+      <stop offset="1" stop-color="#e6adff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M6 80 56 53Q64 49 72 53L122 80V87Q122 91 117 94L72 120Q64 125 56 120L11 94Q6 91 6 87Z"/>
+  <path fill="#471697" d="M6 80 56 53Q64 49 72 53L122 80Q122 84 117 87L72 113Q64 118 56 113L11 87Q6 84 6 80Z"/>
+  <path fill="url(#middle)" d="M6 59 56 32Q64 28 72 32L122 59V69Q122 73 117 76L72 102Q64 107 56 102L11 76Q6 73 6 69Z"/>
+  <path fill="#2836c6" d="M6 59 56 32Q64 28 72 32L122 59Q122 62 117 65L72 92Q64 97 56 92L11 65Q6 62 6 59Z"/>
+  <path fill="url(#top)" d="M11 33 56 7Q64 2 72 7L117 33Q122 36 122 40V48Q122 52 117 55L72 81Q64 86 56 81L11 55Q6 52 6 48V40Q6 36 11 33Z"/>
+  <path fill="url(#wave)" d="M6 40Q6 36 11 33C59 63 64 8 117 33Q122 36 122 40Q122 44 117 47L72 73Q64 78 56 73L11 47Q6 44 6 40Z"/>
+  <path fill="url(#glow)" d="M11 33C59 63 64 8 117 33C68 17 60 75 11 33Z"/>
+  <path fill="#dbffff" d="M52 14Q52 25 64 25Q52 25 52 36Q52 25 40 25Q52 25 52 14Z"/>
+</svg>

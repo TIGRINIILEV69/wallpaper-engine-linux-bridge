@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Twin Tide</title>
+  <defs>
+    <linearGradient id="dawn" gradientUnits="userSpaceOnUse" x1="16" y1="13" x2="57" y2="98">
+      <stop offset="0" stop-color="#4034cf"/>
+      <stop offset="0.5" stop-color="#8461ff"/>
+      <stop offset="1" stop-color="#ff9fd7"/>
+    </linearGradient>
+    <linearGradient id="noon" gradientUnits="userSpaceOnUse" x1="70" y1="22" x2="123" y2="94">
+      <stop offset="0" stop-color="#ff4968"/>
+      <stop offset="0.5" stop-color="#ff9081"/>
+      <stop offset="1" stop-color="#fff1a8"/>
+    </linearGradient>
+    <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="21" y1="70" x2="42" y2="119">
+      <stop offset="0" stop-color="#1558d9"/>
+      <stop offset="1" stop-color="#2319a1"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="79" y1="51" x2="109" y2="112">
+      <stop offset="0" stop-color="#174bbb"/>
+      <stop offset="0.5" stop-color="#229bfc"/>
+      <stop offset="1" stop-color="#36e7dd"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dawn)" d="M5 38Q5 23 19 20L53 12Q60 10 60 18V116Q60 121 54 120L19 113Q5 110 5 96Z"/>
+  <path fill="url(#noon)" d="M68 18Q68 10 75 12L109 20Q123 23 123 38V96Q123 110 109 113L74 120Q68 121 68 116Z"/>
+  <circle cx="92" cy="39" r="12" fill="#ffffdd"/>
+  <path fill="#edddff" d="M5 57C25 55 39 73 60 69V99H5Z"/>
+  <path fill="#fffada" d="M68 67C85 63 102 48 123 46V91H68Z"/>
+  <path fill="url(#deep)" d="M5 66C24 63 36 83 60 78V116Q60 121 54 120L19 113Q5 110 5 96Z"/>
+  <path fill="url(#wave)" d="M68 76C86 73 103 55 123 55V96Q123 110 109 113L74 120Q68 121 68 116Z"/>
+  <path fill="#79caff" fill-opacity=".4" d="M68 99C85 95 109 72 123 75V82C107 79 90 96 68 99Z"/>
+  <path fill="#bdabff" fill-opacity=".5" d="M5 78Q18 76 32 91Q16 83 5 86Z"/>
+</svg>

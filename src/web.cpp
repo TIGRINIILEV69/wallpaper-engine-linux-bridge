@@ -29,6 +29,79 @@ addEventListener('message', e => {
 <iframe sandbox="allow-scripts" srcdoc="<!doctype html><script>
 (() => {
     const host = window.parent;
+    // WebEngine exposes mute only. Scale the last connection to each audio
+    // destination so the page keeps control of its own mix and analysers.
+    let level = 0;
+    const outputs = new Map();
+    const connect = AudioNode.prototype.connect;
+    const disconnect = AudioNode.prototype.disconnect;
+    AudioNode.prototype.connect = function(target, ...args) {
+        if (target !== this.context.destination || !(this.context instanceof AudioContext))
+            return connect.call(this, target, ...args);
+        if (!outputs.has(target)) {
+            const gain = this.context.createGain();
+            gain.gain.value = level;
+            connect.call(gain, target);
+            outputs.set(target, gain);
+            target.context.addEventListener('statechange', () => {
+                if (target.context.state === 'closed') outputs.delete(target);
+            });
+        }
+        connect.call(this, outputs.get(target), ...args);
+        return target;
+    };
+    AudioNode.prototype.disconnect = function(...args) {
+        if (outputs.has(args[0])) args[0] = outputs.get(args[0]);
+        return disconnect.apply(this, args);
+    };
+    // Keep HTML audio/video's requested volume separate from the scaled
+    // value. Media routed through Web Audio is already scaled above.
+    const media = new Set(), requested = new WeakMap(), routed = new WeakSet();
+    const volume = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'volume');
+    function scale(el, value = requested.get(el) ?? volume.get.call(el)) {
+        if (!requested.has(el)) {
+            const ref = new WeakRef(el);
+            media.add(ref);
+            cleanup.register(el, ref);
+        }
+        requested.set(el, value);
+        volume.set.call(el, value * (routed.has(el) ? 1 : level));
+    }
+    const cleanup = new FinalizationRegistry(ref => media.delete(ref));
+    Object.defineProperty(HTMLMediaElement.prototype, 'volume', {
+        ...volume,
+        get() { return requested.get(this) ?? volume.get.call(this) },
+        set(value) {
+            const n = Number(value);
+            if (!(n >= 0 && n <= 1)) return volume.set.call(this, value);
+            scale(this, n);
+        }
+    });
+    const source = AudioContext.prototype.createMediaElementSource;
+    AudioContext.prototype.createMediaElementSource = function(el) {
+        const node = source.call(this, el);
+        routed.add(el);
+        scale(el);
+        return node;
+    };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+        scale(this);
+        return play.call(this);
+    };
+    addEventListener('play', e => {
+        if (e.target instanceof HTMLMediaElement) scale(e.target);
+    }, true);
+    addEventListener('message', e => {
+        const v = e.data?.bridgeVolume;
+        if (e.source !== host || !Number.isFinite(v) || v < 0 || v > 1) return;
+        level = v;
+        for (const gain of outputs.values()) gain.gain.setTargetAtTime(v, gain.context.currentTime, .01);
+        for (const ref of media) {
+            const el = ref.deref();
+            if (el) scale(el);
+        }
+    });
     // The parent can supply local hover coordinates, never a click or a key.
     // Preview windows receive real browser events and need no forwarding.
     let target, last, nativeMotion = false;

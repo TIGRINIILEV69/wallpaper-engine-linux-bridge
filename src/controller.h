@@ -51,9 +51,9 @@ class Controller : public QObject {
     Q_INVOKABLE void updateDesktop();
     Q_INVOKABLE void addFolder(const QUrl &url);
     Q_INVOKABLE void removeFolder(const QString &path);
-    Q_INVOKABLE void preview(const QString &folder);
+    Q_INVOKABLE void preview(const QString &folder, bool muted, int volume);
     Q_INVOKABLE void apply(const QString &folder, const QString &connector, int mode, int fps, bool pause,
-                           bool muted, bool reactive);
+                           bool muted, bool reactive, int volume);
     Q_INVOKABLE void restore(const QString &connector);
   signals:
     void catalogChanged();

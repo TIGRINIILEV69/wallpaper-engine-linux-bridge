@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Night Watch</title>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="64" y1="8" x2="64" y2="121">
+      <stop offset="0" stop-color="#44288c"/>
+      <stop offset="0.36" stop-color="#9b3db7"/>
+      <stop offset="0.65" stop-color="#f96695"/>
+      <stop offset="1" stop-color="#ffac66"/>
+    </linearGradient>
+    <linearGradient id="moon" gradientUnits="userSpaceOnUse" x1="82" y1="24" x2="82" y2="92">
+      <stop offset="0" stop-color="#fffbd4"/>
+      <stop offset="0.5" stop-color="#ffda85"/>
+      <stop offset="1" stop-color="#ff9774"/>
+    </linearGradient>
+    <linearGradient id="eaves" gradientUnits="userSpaceOnUse" x1="64" y1="82" x2="64" y2="122">
+      <stop offset="0" stop-color="#723075"/>
+      <stop offset="1" stop-color="#341e55"/>
+    </linearGradient>
+    <linearGradient id="cat" gradientUnits="userSpaceOnUse" x1="55" y1="46" x2="48" y2="112">
+      <stop offset="0" stop-color="#251339"/>
+      <stop offset="1" stop-color="#100e28"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#sky)"/>
+  <circle cx="77" cy="57" r="35" fill="url(#moon)"/>
+  <path fill="#fff4e0" d="M29 27Q29 36 37 36Q29 36 29 45Q29 36 21 36Q29 36 29 27ZM55 16Q55 21 60 21Q55 21 55 26Q55 21 50 21Q55 21 55 16Z"/>
+  <circle cx="18" cy="54" r="1.8" fill="#fff4e0"/>
+  <circle cx="43" cy="22" r="1.2" fill="#fff4e0"/>
+  <path fill="url(#eaves)" d="M4.84 74 17 70V62H24V69L43 76V91L85 88V80L98 72 106 75V62H113V77L121.83 80A60 60 0 0 1 4.84 74Z"/>
+  <path fill="url(#cat)" d="M37 99C31 90 34 80 39 73Q47 64 46 61Q39 56 40 48L39 35Q39 32 42 34L53 42Q59 40 65 42L76 34Q79 32 79 35L78 49Q79 59 70 64C67 69 83 78 77 99Z"/>
+  <path fill="#120f2b" d="M12.04 94Q34 90 57 93Q87 98 115.96 94A60 60 0 0 1 12.04 94Z"/>
+  <path fill="none" stroke="#120f2b" stroke-width="8" stroke-linecap="round" d="M72 96Q89 93 90 82C92 66 111 71 105 82"/>
+  <path fill="#fcb568" d="M70 64C67 69 84 78 78 95C78 78 60 70 70 64Z"/>
+</svg>

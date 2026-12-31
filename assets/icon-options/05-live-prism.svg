@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Live Prism</title>
+  <defs>
+    <linearGradient id="tile" gradientUnits="userSpaceOnUse" x1="24" y1="6" x2="104" y2="121">
+      <stop offset="0" stop-color="#353559"/>
+      <stop offset="0.5" stop-color="#19182e"/>
+      <stop offset="1" stop-color="#090a18"/>
+    </linearGradient>
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="36" y1="28" x2="89" y2="80">
+      <stop offset="0" stop-color="#fff579"/>
+      <stop offset="0.5" stop-color="#ffaf39"/>
+      <stop offset="1" stop-color="#ff583c"/>
+    </linearGradient>
+    <linearGradient id="pink" gradientUnits="userSpaceOnUse" x1="33" y1="99" x2="93" y2="51">
+      <stop offset="0" stop-color="#fa2186"/>
+      <stop offset="0.5" stop-color="#ff4666"/>
+      <stop offset="1" stop-color="#ff9438"/>
+    </linearGradient>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="31" y1="95" x2="89" y2="74">
+      <stop offset="0" stop-color="#8b52ff"/>
+      <stop offset="0.5" stop-color="#f345cb"/>
+      <stop offset="1" stop-color="#ff6574"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="33" fill="url(#tile)"/>
+  <path fill="url(#light)" d="M35 32Q35 18 48 25L101 55Q114 63 101 72L48 103Q35 110 35 96Z"/>
+  <circle cx="57" cy="50" r="10" fill="#fff9cd"/>
+  <path fill="url(#pink)" d="M35 56C60 85 81 49 101 55Q114 63 101 72L48 103Q35 110 35 96Z"/>
+  <path fill="url(#violet)" d="M35 81C59 85 84 54 106.5 60.2Q110 65.8 101 72L48 103Q35 110 35 96Z"/>
+  <path fill="#ffb5ad" d="M35 76Q50 81 73 69Q51 86 35 86Z"/>
+</svg>

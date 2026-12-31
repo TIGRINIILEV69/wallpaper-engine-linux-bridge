@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Moon Gate</title>
+  <defs>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="16" y1="20" x2="105" y2="117">
+      <stop offset="0" stop-color="#d1ffff"/>
+      <stop offset="0.32" stop-color="#66e6fe"/>
+      <stop offset="0.65" stop-color="#777aff"/>
+      <stop offset="1" stop-color="#4742be"/>
+    </linearGradient>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="64" y1="14" x2="64" y2="92">
+      <stop offset="0" stop-color="#201566"/>
+      <stop offset="0.46" stop-color="#563ce0"/>
+      <stop offset="0.78" stop-color="#bb71f8"/>
+      <stop offset="1" stop-color="#ffd0ea"/>
+    </linearGradient>
+    <linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="52" y1="56" x2="52" y2="98">
+      <stop offset="0" stop-color="#5d45df"/>
+      <stop offset="1" stop-color="#2b228a"/>
+    </linearGradient>
+    <linearGradient id="shore" gradientUnits="userSpaceOnUse" x1="64" y1="77" x2="64" y2="123">
+      <stop offset="0" stop-color="#191351"/>
+      <stop offset="1" stop-color="#242379"/>
+    </linearGradient>
+    <linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="61" y1="83" x2="59" y2="122">
+      <stop offset="0" stop-color="#fdfdea"/>
+      <stop offset="0.47" stop-color="#60ffff"/>
+      <stop offset="1" stop-color="#1da9ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="#29246d" d="M12 116V59a52 52 0 0 1 104 0V116Q116 122 110 122H18Q12 122 12 116Z"/>
+  <path fill="url(#edge)" d="M12 112V56a52 52 0 0 1 104 0V112Q116 118 110 118H18Q12 118 12 112Z"/>
+  <path fill="url(#sky)" d="M22 108V56a42 42 0 0 1 84 0V108Z"/>
+  <path fill="#fff9cd" d="M72 25A17 17 0 1 0 82 48A17 17 0 0 1 72 25Z"/>
+  <path fill="#c6fbff" d="M39 38Q39 44 45 44Q39 44 39 50Q39 44 33 44Q39 44 39 38ZM88 48Q88 52 92 52Q88 52 88 56Q88 52 84 52Q88 52 88 48Z"/>
+  <circle cx="87" cy="36" r="1.7" fill="#ecfaff"/>
+  <circle cx="53" cy="27" r="1.4" fill="#ecfaff"/>
+  <path fill="url(#ridge)" d="M22 59 37 67 46 62 68 80 96 58 106 64V95H22Z"/>
+  <path fill="#897af8" d="M64 83 96 58 87 73 91 72 81 83ZM46 62 62 76 52 72Z"/>
+  <path fill="url(#shore)" d="M22 69 44 75 58 83 77 84 106 69V108H22Z"/>
+  <path fill="url(#stream)" d="M51 82H82C70 86 55 86 55 89C55 92 89 89 89 97C89 104 55 105 93 122H35C15 104 76 101 76 97C76 94 44 96 44 90C44 86 60 85 60 84Z"/>
+  <path fill="#bcffff" d="M35 122C15 104 76 101 76 97C76 103 29 107 49 122Z"/>
+</svg>

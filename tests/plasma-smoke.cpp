@@ -68,7 +68,11 @@ void PlasmaTest::playAndRestore() {
     auto *root = engine.rootObjects().first();
     auto *apply = root->findChild<QObject *>("apply");
     auto *setup = root->findChild<QObject *>("setup");
-    QVERIFY(apply && setup);
+    auto *mute = root->findChild<QObject *>("mute");
+    auto *volume = root->findChild<QObject *>("volume");
+    QVERIFY(apply && setup && mute && volume);
+    QVERIFY(mute->property("checked").toBool());
+    QVERIFY(volume->setProperty("value", 38));
     controller.refresh();
     QTRY_VERIFY(!controller.busy());
     root->setProperty("selectedScreen", target.name);
@@ -85,6 +89,8 @@ void PlasmaTest::playAndRestore() {
     }
     for (const auto &project : projects) {
         root->setProperty("selectedFolder", project);
+        // Only unmute the generated silent clip, never a user's test scene.
+        QVERIFY(mute->setProperty("checked", project != film));
         QVERIFY(root->findChild<QObject *>("playbackNotice")->property("text").toString().isEmpty());
         QTRY_VERIFY2(apply->property("enabled").toBool(), qPrintable(root->property("reason").toString()));
         QVERIFY(QMetaObject::invokeMethod(apply, "click"));
@@ -99,6 +105,8 @@ void PlasmaTest::playAndRestore() {
         qInfo() << "Checking frames and fullscreen on" << target.name;
         QCOMPARE(state["wallpaperPlugin"], project == web ? Desktop::webPluginId : Desktop::pluginId);
         const auto options = QJsonDocument::fromJson(state["Project"].toByteArray()).object();
+        QCOMPARE(options["muted"].toBool(), project != film);
+        QCOMPARE(options["volume"].toInt(), 38);
         const auto source = QUrl(options["source"].toString()).toLocalFile();
         if (project == web) {
             QCOMPARE(options["type"].toString(), "web");

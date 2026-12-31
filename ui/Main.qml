@@ -42,6 +42,7 @@ ApplicationWindow {
         category: "Library"
         property alias lastProject: win.selectedFolder
         property alias lastDisplay: win.selectedScreen
+        property alias wallpaperVolume: volume.value
     }
     readonly property var results: {
         const query = search.text.trim().toLowerCase()
@@ -70,7 +71,7 @@ ApplicationWindow {
     function applySelection() {
         if (!project || reason || !displayName) return
         bridge.apply(project.folder, displayName, placement.currentIndex, parseInt(fps.currentText),
-                     pause.checked, mute.checked, scene && reactive.checked)
+                     pause.checked, mute.checked, scene && reactive.checked, volume.value)
     }
     function choose(item) {
         selectedFolder = item.folder
@@ -437,7 +438,7 @@ ApplicationWindow {
                             text: "Live preview"
                             icon.name: "media-playback-start"
                             visible: win.supported && (!win.scene || win.bridge.scenePreview) && (!win.web || win.bridge.webAvailable)
-                            onClicked: win.bridge.preview(win.project.folder)
+                            onClicked: win.bridge.preview(win.project.folder, mute.checked, volume.value)
                         }
                     }
                     Label {
@@ -492,7 +493,34 @@ ApplicationWindow {
                         }
                     }
                     Toggle { id: pause; visible: win.supported; text: "Pause in fullscreen"; checked: true }
-                    Toggle { id: mute; visible: win.supported; text: "Mute wallpaper"; checked: true }
+                    Toggle {
+                        id: mute
+                        objectName: "mute"
+                        visible: win.supported
+                        text: "Mute wallpaper"
+                        checked: true
+                        ToolTip.visible: hovered
+                        ToolTip.text: "Applies when you open a new preview or apply the wallpaper."
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: win.supported
+                        spacing: 12
+                        Label { text: "Volume" }
+                        VolumeSlider {
+                            id: volume
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 80
+                            ToolTip.visible: hovered && mute.checked
+                            ToolTip.text: "Turn off Mute wallpaper to hear this volume."
+                        }
+                        Label {
+                            Layout.preferredWidth: 44
+                            horizontalAlignment: Text.AlignRight
+                            text: Math.round(volume.value) + "%"
+                            color: win.rose
+                        }
+                    }
                     Toggle { id: reactive; visible: win.supported && win.scene; text: "React to system audio" }
                 }
             }

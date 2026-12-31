@@ -10,6 +10,7 @@ struct Options {
     bool pauseFullscreen = true;
     bool muted = true;
     bool reactive = false;
+    int volume = 100;
 };
 
 struct Display {

@@ -96,6 +96,7 @@ QVariantMap parameters(const Project &project, const Options &options, const QSt
         {"mode", options.mode},
         {"fps", options.fps},
         {"muted", options.muted},
+        {"volume", qBound(0, options.volume, 100)},
         {"pauseFullscreen", options.pauseFullscreen},
         {"reactive", options.reactive}};
     return {{"Project", QString::fromUtf8(QJsonDocument(data).toJson(QJsonDocument::Compact))}};

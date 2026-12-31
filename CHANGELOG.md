@@ -1,5 +1,12 @@
 # Changes
 
+## 0.3.1-3 · 2026-12-31
+
+- Added a volume slider for video, scene and web wallpapers. The gallery remembers the level. Live Preview has its own volume and mute controls.
+- Fixed Live Preview ignoring the gallery mute switch. Command-line previews accept `--volume` together with `--unmute`.
+- Disabled the flashing overlay in Winter / anime 4K HDR without modifying the Workshop files.
+- Updated the application and launcher to the Fusion WB icon.
+
 ## 0.3.1 · 2026-12-30
 
 - Replaced the WE placeholder with the WB monogram in the application, desktop launcher and package.

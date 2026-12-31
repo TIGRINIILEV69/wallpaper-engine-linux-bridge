@@ -155,12 +155,14 @@ void BridgeTests::rendererMapping() {
     p.source = p.folder + "/a #1+2.json";
     p.type = "scene";
     p.library = "/Media Drive";
-    const auto config = Plasma::parameters(p, {2, 24, false, true, true}, "request");
+    const auto config = Plasma::parameters(p, {2, 24, false, true, true, 37}, "request");
     const auto data = QJsonDocument::fromJson(config["Project"].toByteArray()).object();
     QCOMPARE(data["source"].toString(), "file:///folder/421/a%20%231+2.json");
     QCOMPARE(data["assets"].toString(), "file:///Media%20Drive/steamapps/common/wallpaper_engine/assets");
     QCOMPARE(data["request"].toString(), "request");
     QCOMPARE(data["fps"].toInt(), 24);
+    QCOMPARE(data["volume"].toInt(), 37);
+    QVERIFY(data["muted"].toBool());
     QVERIFY(!data["pauseFullscreen"].toBool(true));
     QCOMPARE(data["mode"].toInt(), 2);
     QVERIFY(data["reactive"].toBool());

@@ -24,7 +24,7 @@ string(REPLACE "import BridgeScene 1.0" "import \"BridgeScene\"" desktop_scene "
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/DesktopScene.qml" "${desktop_scene}")
 function(bridge_resources target)
     qt_add_resources(${target} interface PREFIX "/" FILES
-        ui/Main.qml ui/Preview.qml ui/Scene.qml ui/VideoPlayer.qml ui/WebPlayer.qml assets/icon.svg
+        ui/Main.qml ui/Preview.qml ui/VolumeSlider.qml ui/Scene.qml ui/VideoPlayer.qml ui/WebPlayer.qml assets/icon.svg
         plasma/metadata.json plasma/web.json plasma/contents/config/main.xml plasma/contents/ui/main.qml
         plasma/contents/ui/config.qml plasma/contents/ui/Fullscreen.qml LICENSE THIRD_PARTY_LICENSES.md)
     qt_add_resources(${target} adapters PREFIX "/ui" BASE "${CMAKE_CURRENT_BINARY_DIR}" FILES

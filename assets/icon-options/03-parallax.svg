@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Parallax</title>
+  <defs>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="15" y1="30" x2="100" y2="98">
+      <stop offset="0" stop-color="#8d86ff"/>
+      <stop offset="1" stop-color="#5033db"/>
+    </linearGradient>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="22" y1="32" x2="110" y2="95">
+      <stop offset="0" stop-color="#9deaff"/>
+      <stop offset="0.5" stop-color="#2598ff"/>
+      <stop offset="1" stop-color="#2046cb"/>
+    </linearGradient>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="56" y1="28" x2="92" y2="104">
+      <stop offset="0" stop-color="#0abbba"/>
+      <stop offset="0.5" stop-color="#66f4c1"/>
+      <stop offset="1" stop-color="#ecffd3"/>
+    </linearGradient>
+    <linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="76" y1="59" x2="76" y2="108">
+      <stop offset="0" stop-color="#2682be"/>
+      <stop offset="1" stop-color="#1750a0"/>
+    </linearGradient>
+    <linearGradient id="near" gradientUnits="userSpaceOnUse" x1="99" y1="56" x2="48" y2="114">
+      <stop offset="0" stop-color="#133b79"/>
+      <stop offset="1" stop-color="#171744"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-13 58 66)">
+    <rect x="11" y="16" width="91" height="88" rx="17" fill="url(#back)"/>
+  </g>
+  <rect x="17" y="23" width="93" height="88" rx="17" fill="url(#middle)"/>
+  <g transform="rotate(10 71 74)">
+    <rect x="25" y="31" width="92" height="86" rx="16" fill="url(#near)"/>
+    <rect x="25" y="31" width="92" height="83" rx="16" fill="url(#sky)"/>
+    <circle cx="56" cy="56" r="13" fill="#fffedb"/>
+    <path fill="#179dad" d="M25 67Q46 66 64 78T117 82V94H25Z"/>
+    <path fill="url(#ridge)" d="M25 91 73 58Q78 55 83 58L117 80V98Q117 114 101 114H41Q25 114 25 98Z"/>
+    <path fill="url(#near)" d="M25 76Q45 73 68 87Q97 72 117 70V99Q117 117 100 117H42Q25 117 25 100Z"/>
+    <path fill="#3ecad4" d="M25 76Q45 73 68 87L58 93Q44 80 25 76Z"/>
+  </g>
+</svg>

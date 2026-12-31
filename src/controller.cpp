@@ -162,7 +162,7 @@ Project Controller::validate(const QString &folder) {
     return {};
 }
 
-void Controller::preview(const QString &folder) {
+void Controller::preview(const QString &folder, bool muted, int volume) {
     auto project = validate(folder);
     if (project.folder.isEmpty())
         return;
@@ -170,14 +170,16 @@ void Controller::preview(const QString &folder) {
         emit message("Close the current preview to open another.", true);
         return;
     }
-    QStringList args{"--preview", folder};
+    QStringList args{"--preview", folder, "--volume", QString::number(volume)};
+    if (!muted)
+        args << "--unmute";
     if (!project.library.isEmpty())
         args << "--library" << project.library;
     player.start(QCoreApplication::applicationFilePath(), args);
 }
 
 void Controller::apply(const QString &folder, const QString &connector, int mode, int fps, bool pause,
-                       bool muted, bool reactive) {
+                       bool muted, bool reactive, int volume) {
     auto project = validate(folder);
     if (project.folder.isEmpty())
         return;
@@ -189,7 +191,7 @@ void Controller::apply(const QString &folder, const QString &connector, int mode
     poll.stop();
     playbackFolder = folder;
     playbackDisplay = connector;
-    const auto error = Plasma::apply(connector, project, {mode, fps, pause, muted, reactive}, request);
+    const auto error = Plasma::apply(connector, project, {mode, fps, pause, muted, reactive, volume}, request);
     updateDesktop();
     if (error.isEmpty()) {
         attempts = 0;

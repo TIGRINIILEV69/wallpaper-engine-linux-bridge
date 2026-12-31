@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Sunset Span</title>
+  <defs>
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="64" y1="4" x2="64" y2="87">
+      <stop offset="0" stop-color="#ab257a"/>
+      <stop offset="0.37" stop-color="#f44669"/>
+      <stop offset="0.76" stop-color="#ff935d"/>
+      <stop offset="1" stop-color="#ffcb74"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="63" y1="32" x2="63" y2="82">
+      <stop offset="0" stop-color="#fffde1"/>
+      <stop offset="1" stop-color="#ffdc83"/>
+    </linearGradient>
+    <linearGradient id="river" gradientUnits="userSpaceOnUse" x1="64" y1="78" x2="64" y2="124">
+      <stop offset="0" stop-color="#ff995f"/>
+      <stop offset="0.38" stop-color="#f54270"/>
+      <stop offset="1" stop-color="#732182"/>
+    </linearGradient>
+    <linearGradient id="stone" gradientUnits="userSpaceOnUse" x1="64" y1="65" x2="64" y2="123">
+      <stop offset="0" stop-color="#421346"/>
+      <stop offset="1" stop-color="#1d1037"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#sky)"/>
+  <circle cx="64" cy="61" r="29" fill="url(#sun)"/>
+  <path fill="#ed5261" d="M4 61 19 52Q23 50 27 53L54 75H78L96 58Q100 55 104 57L124 65V83H4Z"/>
+  <path fill="#a32361" d="M4 56 48 81H80L124 50V90H4Z"/>
+  <path fill="url(#river)" d="M4 80H124V95C124 111 111 124 95 124H33C17 124 4 111 4 95Z"/>
+  <path fill="#ffda88" d="M42 81H86L76 85H52ZM51 89H79L72 92H56ZM55 97H71L66 100H59Z"/>
+  <path fill="#ff7791" d="M60 106H72L67 108H60Z"/>
+  <path fill="#8f205f" d="M4 93H30L20 99H30L14 105 24 106 13 115C7 109 4 103 4 93ZM124 93H98L108 99H98L114 105 104 106 115 115C121 109 124 103 124 93Z"/>
+  <path fill="url(#stone)" d="M4 64Q64 48 124 64V95H98C94 59 34 59 30 95H4Z" fill-rule="evenodd"/>
+  <path fill="none" stroke="#421346" stroke-width="3.5" d="M4.5 57Q64 41 123.5 57M18 54V63M36 51V60M54 49V58M74 49V58M92 51V60M110 54V63"/>
+  <path fill="#fff5ce" d="M27 21Q27 29 35 29Q27 29 27 37Q27 29 19 29Q27 29 27 21ZM97 31Q97 36 102 36Q97 36 97 41Q97 36 92 36Q97 36 97 31Z"/>
+  <circle cx="83" cy="20" r="1.7" fill="#fff5ce"/>
+</svg>

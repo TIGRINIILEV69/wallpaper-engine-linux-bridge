@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>Wallpaper Bridge · Cable W</title>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="25" y1="5" x2="85" y2="124">
+      <stop offset="0" stop-color="#ffeb76"/>
+      <stop offset="0.5" stop-color="#ffca27"/>
+      <stop offset="1" stop-color="#ff9c12"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="64" y1="25" x2="64" y2="100">
+      <stop offset="0" stop-color="#272033"/>
+      <stop offset="1" stop-color="#0f1022"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#gold)"/>
+  <circle cx="64" cy="33" r="11" fill="#fffbe7"/>
+  <g fill="none" stroke="url(#ink)" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="8" d="M24 34Q64 80 104 34"/>
+    <path stroke-width="5" d="M42 51V87M86 51V87"/>
+    <path stroke-width="12" d="M24 29V61L43 94 64 59 85 94 104 61V29"/>
+  </g>
+</svg>

@@ -4,7 +4,9 @@
 #include <QDir>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQuickItem>
 #include <QQuickStyle>
+#include <QQuickWindow>
 #include <QTemporaryDir>
 #include <QTest>
 
@@ -12,6 +14,7 @@ class UiTest : public QObject {
     Q_OBJECT
   private slots:
     void browseAndFilter();
+    void previewVolume();
 };
 
 void UiTest::browseAndFilter() {
@@ -40,6 +43,13 @@ void UiTest::browseAndFilter() {
     QTRY_VERIFY(!controller.busy());
     QTRY_COMPARE(library->property("count").toInt(), 2);
     QVERIFY(!apply->property("enabled").toBool());
+    auto *volume = root->findChild<QQuickItem *>("volume");
+    QVERIFY(volume);
+    QTRY_VERIFY(volume->isVisible() && volume->width() > 0);
+    QCOMPARE(volume->property("value").toInt(), 100);
+    volume->forceActiveFocus();
+    QTest::keyClick(volume->window(), Qt::Key_Left);
+    QCOMPARE(volume->property("value").toInt(), 99);
     search->setProperty("text", "moUN");
     QTRY_COMPARE(library->property("count").toInt(), 1);
     search->setProperty("text", "snow");
@@ -54,6 +64,38 @@ void UiTest::browseAndFilter() {
     controller.removeFolder(folder);
     QTRY_COMPARE(library->property("count").toInt(), 0);
     QVERIFY(QFileInfo::exists(folder + "/Sea/project.json"));
+}
+
+void UiTest::previewVolume() {
+    QQmlApplicationEngine engine;
+    const QVariantMap project{
+        {"type", "video"}, {"title", "Test"}, {"source", ""}, {"muted", true}, {"volume", 42}};
+    engine.setInitialProperties({{"project", project}});
+    engine.load(QUrl("qrc:/ui/Preview.qml"));
+    QCOMPARE(engine.rootObjects().size(), 1);
+    auto *window = engine.rootObjects().first();
+    auto *slider = window->findChild<QQuickItem *>("volume");
+    QVERIFY(slider);
+    auto *player = window->property("backend").value<QObject *>();
+    QVERIFY(player);
+    auto options = [&] { return player->property("project").toMap(); };
+    QCOMPARE(options()["volume"].toInt(), 42);
+    QVERIFY(options()["muted"].toBool());
+    // Show the controls without depending on a codec or an audio device.
+    QVERIFY(player->setProperty("ready", true));
+    QVERIFY(player->setProperty("paused", true));
+    QTRY_VERIFY(slider->isVisible() && slider->width() > 0);
+    const auto at = [slider](double x) { return slider->mapToScene({x, slider->height() / 2}).toPoint(); };
+    QTest::mousePress(slider->window(), Qt::LeftButton, {}, at(slider->width() / 2));
+    QTest::mouseMove(slider->window(), at(2));
+    QCOMPARE(options()["volume"].toInt(), 0);
+    QTest::mouseMove(slider->window(), at(slider->width() - 2));
+    QCOMPARE(options()["volume"].toInt(), 100);
+    QTest::mouseRelease(slider->window(), Qt::LeftButton, {}, at(slider->width() - 2));
+    QVERIFY(!options()["muted"].toBool());
+    QVERIFY(window->setProperty("muted", true));
+    QVERIFY(options()["muted"].toBool());
+    QCOMPARE(options()["volume"].toInt(), 100);
 }
 
 int main(int argc, char **argv) {
