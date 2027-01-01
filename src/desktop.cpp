@@ -33,8 +33,9 @@ const QString ui = "/contents/ui/";
 
 QMap<QString, QString> filesFor(const QString &modules, bool web) {
     QMap<QString, QString> files;
-    for (const auto &name : {"/metadata.json", "/contents/config/main.xml", "/contents/ui/config.qml",
-                             "/contents/ui/main.qml", "/contents/ui/Fullscreen.qml"})
+    for (const auto &name :
+         {"/metadata.json", "/contents/config/main.xml", "/contents/ui/config.qml", "/contents/ui/main.qml",
+          "/contents/ui/Fullscreen.qml", "/contents/ui/StartupCover.qml"})
         files.insert(name, QString(":/plasma") + name);
     if (web) {
         files.insert("/metadata.json", ":/plasma/web.json");

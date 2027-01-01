@@ -8,6 +8,7 @@
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusReply>
+#include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -89,6 +90,7 @@ QVariantMap parameters(const Project &project, const Options &options, const QSt
     // pairing a new scene with an old asset library or audio settings.
     const QJsonObject data{
         {"source", QUrl::fromLocalFile(project.source).toString(QUrl::FullyEncoded)},
+        {"preview", QUrl::fromLocalFile(project.preview).toString(QUrl::FullyEncoded)},
         {"assets", QUrl::fromLocalFile(project.library + "/steamapps/common/wallpaper_engine/assets")
                        .toString(QUrl::FullyEncoded)},
         {"type", project.type},
@@ -119,6 +121,11 @@ QString apply(const QString &connector, const Project &project, const Options &o
         return "Cannot read this display’s wallpaper. An up-to-date Plasma 6 session is required.";
     request = {display, QUuid::createUuid().toString(QUuid::WithoutBraces)};
     auto playback = project;
+    if (project.type == "scene") {
+        // A missing or unwritable cache must never prevent playback.
+        const auto cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation);
+        QDir().mkpath(cache + "/wallpaper-bridge");
+    }
     if (project.type == "web") {
         const auto data = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation);
         playback.source = Web::snapshot(project.source, data + "/wallpaper-bridge/web");

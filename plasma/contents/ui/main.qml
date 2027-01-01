@@ -7,7 +7,7 @@ WallpaperItem {
     // These two objects expose keys resolved at runtime by KConfig and Loader.
     readonly property var settings: configuration
     readonly property var windowState: fullscreen.item
-    readonly property string encoded: settings.Project || ""
+    readonly property string encoded: settings?.Project || ""
     property var project: null
     property string loadedProject
     property string errorMessage
@@ -35,9 +35,10 @@ WallpaperItem {
         errorMessage = ""
         if (!encoded) return
         try {
-            project = JSON.parse(encoded)
-            if (!["scene", "video", "web"].includes(project.type) || !project.source.startsWith("file:///"))
+            const candidate = JSON.parse(encoded)
+            if (!["scene", "video", "web"].includes(candidate.type) || !candidate.source.startsWith("file:///"))
                 throw Error()
+            project = candidate
         } catch (_) {
             errorMessage = "Open Wallpaper Bridge and choose a valid local wallpaper."
             return
@@ -59,6 +60,7 @@ WallpaperItem {
         id: player
         anchors.fill: parent
         active: false
+        asynchronous: true
         onLoaded: root.reportPlayer()
         onStatusChanged: {
             if (status === Loader.Error) {
@@ -79,6 +81,18 @@ WallpaperItem {
         function onPausedChanged() { root.reportPlayer() }
         function onFailureChanged() { root.reportPlayer() }
     }
+    // Keep the player rendering under the cover. Hiding it can prevent the
+    // scene graph from creating the very first frame we are waiting for.
+    StartupCover {
+        anchors.fill: parent
+        project: root.project
+        backend: root.backend
+    }
+    Timer {
+        interval: 3000
+        running: !root.encoded
+        onTriggered: root.errorMessage = "Select a wallpaper in Wallpaper Bridge."
+    }
     Text {
         anchors.centerIn: parent
         width: parent.width * 0.75
@@ -86,6 +100,6 @@ WallpaperItem {
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
         color: "white"
-        text: root.errorMessage || (!root.project ? "Select a wallpaper in Wallpaper Bridge." : "")
+        text: root.errorMessage
     }
 }

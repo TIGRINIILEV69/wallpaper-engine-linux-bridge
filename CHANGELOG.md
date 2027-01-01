@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- Show a saved scene frame or local project preview during Plasma startup. Fade into playback when the player is ready and suppress the setup prompt while Plasma restores the wallpaper.
+
 ## 0.3.1-3 · 2026-12-31
 
 - Added a volume slider for video, scene and web wallpapers. The gallery remembers the level. Live Preview has its own volume and mute controls.

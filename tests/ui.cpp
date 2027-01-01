@@ -15,6 +15,7 @@ class UiTest : public QObject {
   private slots:
     void browseAndFilter();
     void previewVolume();
+    void startupCover();
 };
 
 void UiTest::browseAndFilter() {
@@ -98,12 +99,61 @@ void UiTest::previewVolume() {
     QCOMPARE(options()["volume"].toInt(), 100);
 }
 
+void UiTest::startupCover() {
+    const auto cache = QDir::homePath() + "/wallpaper-bridge";
+    QVERIFY(QDir().mkpath(cache));
+    QQmlApplicationEngine engine;
+    engine.loadData(R"(
+        import QtQuick
+        import "qrc:/plasma/contents/ui"
+        Window {
+            width: 80; height: 60; visible: true
+            property alias ready: player.ready
+            property alias source: player.scene
+            property alias coverOpacity: cover.opacity
+            Rectangle {
+                id: player
+                anchors.fill: parent
+                property bool ready: false
+                property string failure
+                property string scene: "file:///first/scene.json"
+                color: ready ? "green" : "red"
+            }
+            StartupCover {
+                id: cover
+                anchors.fill: parent
+                project: ({type: "scene", source: player.scene})
+                backend: player
+            }
+        }
+    )");
+    QCOMPARE(engine.rootObjects().size(), 1);
+    auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+    QVERIFY(window);
+    QTRY_VERIFY(window->isExposed());
+    const auto pixel = [&] { return window->grabWindow().pixelColor(20, 20); };
+    const QColor background("#101116");
+    QTRY_COMPARE(pixel(), background);
+    QVERIFY(window->setProperty("ready", true));
+    QVERIFY(window->property("coverOpacity").toDouble() > 0);
+    QTRY_COMPARE(pixel(), QColor("green"));
+    QTRY_COMPARE(QDir(cache).entryList({"*.jpg"}, QDir::Files).size(), 1);
+
+    // On the next load, the saved frame must hide the red placeholder.
+    QVERIFY(window->setProperty("ready", false));
+    QVERIFY(window->setProperty("source", "file:///second/scene.json"));
+    QTRY_COMPARE(pixel(), background);
+    QVERIFY(window->setProperty("source", "file:///first/scene.json"));
+    QTRY_VERIFY(pixel().green() > 100 && pixel().red() < 10);
+}
+
 int main(int argc, char **argv) {
     QTemporaryDir home;
     if (!home.isValid())
         return 1;
     qputenv("HOME", home.path().toUtf8());
     qputenv("XDG_CONFIG_HOME", home.path().toUtf8());
+    qputenv("XDG_CACHE_HOME", home.path().toUtf8());
     qputenv("DBUS_SESSION_BUS_ADDRESS", "unix:path=/nonexistent");
     qputenv("QT_QPA_PLATFORM", "offscreen");
     QGuiApplication app(argc, argv);

@@ -153,11 +153,13 @@ void BridgeTests::rendererMapping() {
     Project p;
     p.folder = "/folder/421";
     p.source = p.folder + "/a #1+2.json";
+    p.preview = p.folder + "/cover #1.jpg";
     p.type = "scene";
     p.library = "/Media Drive";
     const auto config = Plasma::parameters(p, {2, 24, false, true, true, 37}, "request");
     const auto data = QJsonDocument::fromJson(config["Project"].toByteArray()).object();
     QCOMPARE(data["source"].toString(), "file:///folder/421/a%20%231+2.json");
+    QCOMPARE(data["preview"].toString(), "file:///folder/421/cover%20%231.jpg");
     QCOMPARE(data["assets"].toString(), "file:///Media%20Drive/steamapps/common/wallpaper_engine/assets");
     QCOMPARE(data["request"].toString(), "request");
     QCOMPARE(data["fps"].toInt(), 24);
@@ -189,6 +191,7 @@ void BridgeTests::desktopSetup() {
     QCOMPARE(Desktop::install(), QString());
     QVERIFY(Desktop::installed());
     QVERIFY(QFileInfo::exists(path + "/LICENSE"));
+    QVERIFY(QFileInfo::exists(path + "/contents/ui/StartupCover.qml"));
     QVERIFY(QFileInfo::exists(path + "/THIRD_PARTY_LICENSES.md"));
     QCOMPARE(Desktop::install(), QString());
     QVERIFY(QFile::remove(path + "/contents/config/main.xml"));

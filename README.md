@@ -21,6 +21,8 @@ Bridge starts muted. Set **Volume** from 0 to 100%, turn off **Mute wallpaper**,
 
 Bridge requests a 30 FPS scene limit. **Pause in fullscreen** applies to the covered display. A separate preview process provides crash isolation. Scenes may contain scripts, and the desktop player runs inside Plasma. Only load projects you trust.
 
+At login, Bridge shows a still while the player starts and fades into the first live frame. For scenes, Bridge saves a frame of the wallpaper alone under `$XDG_CACHE_HOME/wallpaper-bridge` (normally `~/.cache/wallpaper-bridge`). This can include clocks or other information drawn by the scene. Clear the cached image and apply again to refresh it after a Workshop update. Without a saved frame, Bridge uses the local project preview if available.
+
 **Steam Workshop** opens the Workshop in your browser. The gallery watches library directories and manifests. Use **Refresh** after downloads or to detect new modules. **Ctrl+F** focuses search.
 
 ## Supported environments
