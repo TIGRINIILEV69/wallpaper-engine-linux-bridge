@@ -40,18 +40,22 @@ cmake --install build/scene-adapter
 # Preserve upstream notices in the private module. The build directory
 # and user data directory are both outside the archive allowlist.
 module="$PWD/build/local/BridgeScene"
+glad_license="$PWD/LICENSES/glad-0.1.33.txt"
 (
     cd "$source_dir"
     printf 'CaptSilver/wallpaper-scene-renderer %s\n' "$revision"
     printf 'Copyright 2021–2026 catsout, CaptSilver and contributors\n'
     cat LICENSE
+    printf '\n--- glad 0.1.33 (https://github.com/Dav1dde/glad/tree/v0.1.33) ---\n'
+    cat "$glad_license"
     cd third_party
     for file in Eigen/{LICENSE,COPYING.*} glslang/LICENSE.txt SPIRV-Reflect/LICENSE \
                 nlohmann/LICENSE.MIT miniaudio/LICENSE kissfft/{COPYING,LICENSES/BSD-3-Clause}; do
         printf '\n--- %s ---\n' "$file"
         cat "$file"
     done
-    for file in argparse/argparse.hpp effolkronium/random.hpp glad/include/glad/glad.h glad/include/KHR/khrplatform.h vog/sha1.hpp; do
+    for file in SPIRV-Reflect/spirv_reflect.c argparse/argparse.hpp effolkronium/random.hpp \
+                glad/include/glad/glad.h glad/include/KHR/khrplatform.h vog/sha1.hpp; do
         printf '\n--- %s ---\n' "$file"
         sed -n '1,/^\*\//p' "$file"
     done

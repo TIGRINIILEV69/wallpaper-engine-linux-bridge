@@ -54,7 +54,12 @@ for i in {1..50}; do test -S "$XDG_RUNTIME_DIR/wayland-test" && break; sleep .1;
 act=$!
 plasmashell --no-respawn >"$HOME/plasma.log" 2>&1 &
 shell=$!
-trap 'kill "$shell" "$act" "$wm" 2>/dev/null || true' EXIT
+stop_session() {
+    # Let the shell and compositor finish writing settings before removing HOME.
+    kill "$shell" "$act" "$wm" 2>/dev/null || true
+    wait "$shell" "$act" "$wm" 2>/dev/null || true
+}
+trap stop_session EXIT
 for i in {1..65}; do
  if qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.wallpaper 1 2>/dev/null | grep -q wallpaperPlugin; then break; fi; sleep .25
 done
@@ -83,4 +88,15 @@ kpackagetool6 -t Plasma/Wallpaper -r io.github.wallpaperbridge.webview
 kpackagetool6 -t Plasma/Wallpaper -r io.github.wallpaperbridge.desktop
 test ! -d "$XDG_DATA_HOME/plasma/wallpapers/io.github.wallpaperbridge.desktop"
 SHELL
-if [[ -z ${KEEP_TEST_HOME:-} ]]; then rm -rf -- "$isolate"; fi
+if [[ -z ${KEEP_TEST_HOME:-} ]]; then
+    # D-Bus helpers can outlive the private bus and its document portal.
+    for i in {1..50}; do
+        sleep .1
+        mountpoint -q "$XDG_RUNTIME_DIR/doc" && continue
+        rm -rf --one-file-system -- "$isolate" 2>/dev/null && break
+    done
+    if [[ -d "$isolate" ]]; then
+        echo "Test session still using $isolate" >&2
+        exit 1
+    fi
+fi

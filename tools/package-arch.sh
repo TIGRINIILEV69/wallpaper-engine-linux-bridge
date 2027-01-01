@@ -14,7 +14,8 @@ source_dir="$stage/$name"
 mkdir -p "$source_dir"
 # Explicit allowlist. Do not copy previously built modules, dependencies,
 # makepkg work directories or local Steam files into the source archive.
-files=(.gitignore .clang-format README.md LICENSE THIRD_PARTY_LICENSES.md CHANGELOG.md
+files=(.gitignore .clang-format README.md LICENSE LICENSES/glad-0.1.33.txt THIRD_PARTY_LICENSES.md CHANGELOG.md
+       docs/BUILDING.md
        CMakeLists.txt run.sh assets/icon.svg packaging/arch/PKGBUILD packaging/*.desktop
        src/*.cpp src/*.h ui/*.qml tests/*.cpp tests/*.sh tools/*.sh
        plasma/metadata.json plasma/web.json plasma/contents/config/*.xml plasma/contents/ui/*.qml
@@ -29,11 +30,19 @@ mkdir -p "$stage/rebuild" "$stage/pkg"
 tar -xzf "$stage/$archive" -C "$stage/rebuild"
 (
     cd "$stage/rebuild/$name/packaging/arch"
-    PKGDEST="$stage/pkg" BUILDDIR="$stage" makepkg --force --nosign
+    BRIDGE_BASELINE=1 PKGDEST="$stage/pkg" BUILDDIR="$stage" makepkg --force --nosign --check
 )
 mv "$stage/$archive" "$stage/pkg/"
 (
     cd "$stage/pkg"
+    # Startup objects from optimized distributions can raise the minimum ISA
+    # even with -march=x86-64. Check the final executable, not just the flags.
+    bsdtar -xOf wallpaper-bridge-*.pkg.tar.* usr/bin/wallpaper-bridge > "$stage/app"
+    notes=$(LC_ALL=C readelf -n "$stage/app")
+    if grep -Eq 'ISA needed:.*x86-64-v[234]' <<< "$notes"; then
+        echo "This build requires a newer CPU. Use a clean baseline Arch environment for distribution." >&2
+        grep 'ISA needed:' <<< "$notes" >&2
+    fi
     sha256sum "$archive" wallpaper-bridge-*.pkg.tar.* > SHA256SUMS
     sha256sum -c SHA256SUMS
 )

@@ -1,8 +1,11 @@
 # Changes
 
-## Unreleased
+## 0.3.2 · 2027-01-01
 
 - Show a saved scene frame or local project preview during Plasma startup. Fade into playback when the player is ready and suppress the setup prompt while Plasma restores the wallpaper.
+- Simplified installation with makepkg on Arch and CachyOS. Dropped the redundant Qt Wayland compositor dependency on current Arch. The archive builder now warns when the binary declares a newer CPU requirement.
+- Clarified the license of the original project and added the glad generator license and SPIRV-Reflect copyright notice to local renderer builds.
+- Wait for the temporary document portal to unmount before cleaning up the Plasma integration test.
 
 ## 0.3.1-3 · 2026-12-31
 

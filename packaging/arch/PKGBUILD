@@ -1,21 +1,27 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build from the project checkout with makepkg in packaging/arch.
 pkgname=wallpaper-bridge
-pkgver=0.3.1
-pkgrel=3
+pkgver=0.3.2
+pkgrel=1
 license=('GPL-2.0-or-later')
-pkgdesc="Steam Wallpaper Engine library manager and Plasma desktop bridge"
+pkgdesc="Browse local Wallpaper Engine projects and play live wallpapers on KDE Plasma 6"
+url="https://github.com/TIGRINIILEV69/wallpaper-engine-linux-bridge"
 arch=('x86_64')
-depends=('qt6-base>=6.7' 'qt6-declarative' 'qt6-svg' 'qt6-multimedia' 'qt6-wayland')
+depends=('qt6-base>=6.7' 'qt6-declarative' 'qt6-svg' 'qt6-multimedia')
 optdepends=('qt6-webengine: local web wallpaper playback'
             'plasma-workspace: KDE Plasma 6 desktop playback'
-            'qt6-multimedia-ffmpeg: FFmpeg playback for videos')
+            'qt6-multimedia-ffmpeg: recommended video backend')
 makedepends=('cmake')
 options=('!debug')
 source=()
 sha256sums=()
 
 build() {
+    # Respect local makepkg settings for personal installs. The archive builder
+    # requests a baseline target, which also needs a baseline system toolchain.
+    if [[ ${BRIDGE_BASELINE:-} == 1 ]]; then
+        export CXXFLAGS="$CXXFLAGS -march=x86-64 -mtune=generic"
+    fi
     cmake -S "$startdir/../.." -B "$srcdir/build" \
         -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON
     cmake --build "$srcdir/build" --parallel "${JOBS:-4}"
@@ -27,4 +33,11 @@ check() {
 
 package() {
     DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+    # Keep the README, build guide and notices navigable offline.
+    local docs="$pkgdir/usr/share/doc/$pkgname"
+    local licenses="$pkgdir/usr/share/licenses/$pkgname"
+    mkdir -p "$docs/assets"
+    ln -sr "$pkgdir/usr/share/icons/hicolor/scalable/apps/io.github.wallpaperbridge.Bridge.svg" "$docs/assets/icon.svg"
+    ln -sr "$licenses"/{LICENSE,LICENSES,THIRD_PARTY_LICENSES.md} "$docs/"
+    ln -sr "$docs/CHANGELOG.md" "$licenses/CHANGELOG.md"
 }

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 cmake_minimum_required(VERSION 3.22)
-project(WallpaperBridge VERSION 0.3.1 LANGUAGES CXX)
+project(WallpaperBridge VERSION 0.3.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,7 +34,9 @@ endfunction()
 bridge_resources(wallpaper-bridge)
 install(TARGETS wallpaper-bridge RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES LICENSE THIRD_PARTY_LICENSES.md DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/wallpaper-bridge)
+install(FILES LICENSES/glad-0.1.33.txt DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/wallpaper-bridge/LICENSES)
 install(FILES README.md CHANGELOG.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/wallpaper-bridge)
+install(FILES docs/BUILDING.md DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/wallpaper-bridge/docs)
 install(FILES packaging/io.github.wallpaperbridge.Bridge.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES assets/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
         RENAME io.github.wallpaperbridge.Bridge.svg)
